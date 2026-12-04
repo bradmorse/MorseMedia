@@ -691,3 +691,33 @@ h1, h2 { letter-spacing: -.035em; }
   .re-hero__layout { grid-template-columns: 1fr; }
   .re-hero__media { aspect-ratio: 3 / 2; }
 }
+
+/* Update 9.8: Brad's Nashville photographs, right under the home hero and on the portfolio.
+   The skyline runs as a wide banner; the Parthenon (3:2) and the tower (4:5) sit side by side below it.
+   Columns are 15fr / 8fr so both photos end up exactly the same height (15 × 2/3 = 8 × 5/4 = 10). */
+.nashville-band { padding-top: clamp(56px, 6vw, 96px); }
+.nashville-band__intro { display: grid; gap: 14px; justify-items: start; max-width: 440px; }
+.nashville-band__intro p { margin: 0; color: var(--muted-light); line-height: 1.7; }
+.nashville-band__grid { display: grid; grid-template-columns: minmax(0, 15fr) minmax(0, 8fr); gap: clamp(16px, 1.8vw, 26px); }
+.nashville-band__tile { display: flex; flex-direction: column; gap: 14px; min-width: 0; padding: 0; border: 0; background: none; color: var(--text); text-align: left; cursor: zoom-in; }
+.nashville-band__tile--wide { grid-column: 1 / -1; }
+.nashville-band__image { position: relative; display: block; overflow: hidden; background: var(--panel); aspect-ratio: 3 / 2; }
+.nashville-band__tile--wide .nashville-band__image { aspect-ratio: 21 / 9; }
+.nashville-band__tile--tall .nashville-band__image { aspect-ratio: 4 / 5; }
+.nashville-band__image img { object-fit: cover; transition: transform .6s ease, filter .3s ease; }
+.nashville-band__expand { position: absolute; right: 14px; bottom: 14px; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgba(242, 242, 238, .55); border-radius: 50%; background: rgba(8, 10, 11, .4); color: var(--text); opacity: 0; transition: opacity .2s ease; }
+.nashville-band__expand svg { width: 18px; height: 18px; }
+.nashville-band__caption { display: grid; gap: 4px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.nashville-band__caption small { color: var(--muted); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+.nashville-band__caption strong { font-size: clamp(18px, 1.5vw, 22px); font-weight: 300; line-height: 1.2; }
+.nashville-band__tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+.nashville-band__tile:focus-visible .nashville-band__expand { opacity: 1; }
+@media (hover: hover) {
+  .nashville-band__tile:hover img { transform: scale(1.02); filter: brightness(.94); }
+  .nashville-band__tile:hover .nashville-band__expand { opacity: 1; }
+}
+.nashville-dialog .recent-dialog__content { width: min(1400px, 92vw); }
+@media (max-width: 760px) {
+  .nashville-band__grid { grid-template-columns: 1fr; }
+  .nashville-band__tile--wide .nashville-band__image { aspect-ratio: 3 / 2; }
+}

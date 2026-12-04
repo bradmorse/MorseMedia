@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
 import Image from 'next/image';
-import { blurProps } from '@/lib/blur';
+import { blurProps, placeholdersFor } from '@/lib/blur';
 import Link from 'next/link';
 import { ArrowRight, CalendarDays, Camera, Clapperboard, Home, Play } from 'lucide-react';
 import ProductGrid from '@/components/ProductGrid';
@@ -18,6 +18,8 @@ import { storeIsOpen } from '@/lib/store-readiness';
 import { PRINT_SHOP_ENABLED } from '@/data/features';
 import { dotList } from '@/lib/text';
 import { homeShowcase } from '@/data/showcase';
+import NashvilleBand from '@/components/NashvilleBand';
+import { nashvillePhotos } from '@/data/nashville';
 
 // Brad's wording (Nov 4, 2026). Google showed the old title as "Morse Media: Nashville Photographer & Videographer";
 // "photographer" and "videographer" still appear in the description, H1 area and service pages.
@@ -84,6 +86,14 @@ export default function HomePage() {
         <div><strong>Photo + video</strong><span>One visit, one crew</span></div>
         <div><strong>{business.region.replace('Tennessee', 'TN')}</strong><span>Nashville &amp; nearby counties</span></div>
       </section>
+
+      <NashvilleBand
+        id="nashville"
+        heading="Nashville, through my lens."
+        copy="Home base for Morse Media. The skyline from the pedestrian bridge, the Parthenon in Centennial Park and autumn around town, all shot by Bradley Morse."
+        link={{ href: '/portfolio#nashville', label: 'More in the portfolio' }}
+        placeholders={placeholdersFor(nashvillePhotos.map((photo) => photo.image))}
+      />
 
       <section className="studio-section">
         <div className="studio-section__intro">
