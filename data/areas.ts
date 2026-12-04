@@ -12,7 +12,7 @@ export type Area = {
   description: string; // search snippet — keep under ~155 characters
   towns: string[];
   neighborhoods?: boolean; // true when `towns` are Nashville neighborhoods rather than separate cities
-  image: string; // from /images/photos — used as a backdrop, not a claim about where it was taken
+  image: string; // from /images/photos — a backdrop; Downtown & Midtown uses Brad's skyline photo, the rest are still placeholders
   intro: string;
   focus: AreaFocus[];
   planningNote: string;
@@ -27,7 +27,7 @@ export const areas: Area[] = [
     description: 'Brand photography, headshots and short-form video for businesses, venues and artists in Downtown Nashville, The Gulch, Midtown, Music Row and Germantown.',
     towns: ['Downtown', 'The Gulch', 'SoBro', 'Midtown', 'Music Row', 'West End', 'Germantown', 'Wedgewood-Houston'],
     neighborhoods: true,
-    image: '/images/photos/old-hill-window.webp',
+    image: '/images/photos/nashville-skyline-from-the-bridge.webp', // Update 9.8: Brad's own photo of downtown
     intro: 'Nashville’s core moves fast: hotels and restaurants opening every month, offices and healthcare companies competing for talent, and venues and artists that need to look as good online as they sound in person. Morse Media produces brand photography, headshots and short-form video for the businesses and people at the center of it all.',
     focus: [
       { service: 'video-production', why: 'Short films and vertical video for hotels, restaurants, venues and artists — made to be watched on a phone.' },

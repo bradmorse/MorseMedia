@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { portfolioMosaic } from '@/data/showcase';
+import NashvilleBand from '@/components/NashvilleBand';
+import { nashvillePhotos } from '@/data/nashville';
 import { blurProps } from '@/lib/blur';
 import RecentGallery from '@/components/RecentGallery';
 import CaseStudyGrid from '@/components/CaseStudyGrid';
@@ -164,6 +166,13 @@ export default function PortfolioPage() {
           )}
         </div>
       </section>
+
+      <NashvilleBand
+        id="nashville"
+        heading="Nashville, through my lens."
+        copy="Personal work from around the city Morse Media calls home. Tap any photo to see it full screen."
+        placeholders={placeholdersFor(nashvillePhotos.map((photo) => photo.image))}
+      />
 
       <ListingCards listings={listings} eyebrow="Real estate portfolio" heading="Homes, inside and out." intro="Listing shoots, shown in the order an agent would post them: exteriors first, then outdoor living and the interior walkthrough." />
 

@@ -4,6 +4,7 @@
 
 import { formatDuration, listings } from './real-estate-portfolio';
 import { photos } from './site';
+import { nashvillePhoto } from './nashville';
 
 export type ShowcaseTile = {
   src: string;
@@ -28,7 +29,7 @@ const kitchen = barnPhoto(17);
 const front = barnPhoto(1);
 const family = barnPhoto(18);
 const mountains = photo('mountain-veil');
-const storm = photo('storm-over-lake');
+const tower = nashvillePhoto('tower-through-the-leaves');
 const cascade = photo('granite-cascade');
 const pavilion = barnPhoto(8);
 
@@ -51,9 +52,9 @@ const stripTiles: (ShowcaseTile | null)[] = [
 ];
 export const servicesStrip: ShowcaseTile[] = stripTiles.filter(tile);
 
-/** Portfolio header mosaic: one tall landscape photograph and two listing photos. */
+/** Portfolio header mosaic: one tall Nashville photograph (Update 9.8, was the New Hampshire storm) and two listing photos. */
 export const portfolioMosaic: ShowcaseTile[] = [
-  storm ? { src: storm.image, alt: storm.alt, label: 'Landscape photography', meta: 'Personal work', href: '#personal-work' } : null,
+  tower ? { src: tower.image, alt: tower.alt, label: 'Nashville photography', meta: 'Personal work', href: '#nashville' } : null,
   front ? { src: front.src, alt: front.alt, label: 'Listing photography', meta: 'Exterior', href: '/portfolio/real-estate' } : null,
   family ? { src: family.src, alt: family.alt, label: 'Listing photography', meta: 'Interior', href: '/portfolio/real-estate' } : null,
 ].filter(tile);

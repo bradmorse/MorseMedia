@@ -1,3 +1,15 @@
+# Morse Media — Update 9.8 (December 4, 2026)
+
+Version 9.8.0. Brad's Nashville photographs, shown prominently.
+
+- **Home page**: a new "Nashville, through my lens." section sits right under the hero facts, before "What Morse Media does": the downtown skyline from the pedestrian bridge as a wide banner, with the Parthenon in Centennial Park and a Gothic tower through autumn leaves side by side below it. Each photo opens full screen (arrows, arrow keys or swipe).
+- **/portfolio**: the header mosaic now leads with the tower photo (was the New Hampshire storm), and the same Nashville section follows the header, before the real estate listings (`#nashville`).
+- **/areas/downtown-midtown**: the page backdrop is now the skyline photo instead of a New England placeholder.
+- Photos: `public/images/photos/nashville-skyline-from-the-bridge.webp`, `parthenon-in-autumn.webp` (2048 × 1365) and `tower-through-the-leaves.webp` (1602 × 2048), WebP q84, colour profile kept, no camera metadata. Data in `data/nashville.ts`; section in `components/NashvilleBand.tsx`; styles at the end of `app/refinements.css`. Blur placeholders added; sitemap lists the photos for the home page and portfolio.
+- `tests/update-9-8.test.ts`.
+
+---
+
 # Morse Media — Update 9.7 (November 9, 2026)
 
 Version 9.7.0. A second real estate listing: **Farmhouse with an attached barn**, an exteriors-only shoot of 9 photos.
