@@ -224,6 +224,7 @@ export function Footer() {
           <Link href="/portfolio">Portfolio</Link>
           <Link href="/real-estate">For real estate agents</Link>
           <Link href="/real-estate/listing-photo-checklist">Listing photo checklist</Link>
+          <Link href="/guides">Guides</Link>
           <Link href="/areas">Areas served</Link>
           <Link href="/about">About</Link>
         </div>

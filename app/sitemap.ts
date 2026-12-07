@@ -7,6 +7,7 @@ import type { MetadataRoute } from 'next';
 import { collections, products } from '@/data/site';
 import { PRINT_SHOP_ENABLED, printShopPaths } from '@/data/features';
 import { nashvillePhotos } from '@/data/nashville';
+import { guides } from '@/data/guides';
 
 const siteUrl = 'https://www.morsemedia.co';
 const lastModified = new Date('2026-10-29');
@@ -49,6 +50,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...staticPages.map((page) => ({ url: `${siteUrl}${page.path || '/'}`, lastModified, changeFrequency: page.changeFrequency, priority: page.priority, ...(page.path === '/portfolio/real-estate' ? { images: listings.flatMap((listing) => listing.photos.map((photo) => siteUrl + photo.src)), videos: listingVideos } : {}), ...(page.path === '' || page.path === '/' || page.path === '/portfolio' ? { images: nashvillePhotos.map((photo) => siteUrl + photo.image) } : {}) })),
     ...servicePages.filter((s) => s.slug !== 'real-estate').map((s) => ({ url: `${siteUrl}/services/${s.slug}`, lastModified, changeFrequency: 'monthly' as const, priority: 0.85 })),
     ...areas.map((area) => ({ url: `${siteUrl}/areas/${area.slug}`, lastModified, changeFrequency: 'monthly' as const, priority: 0.7 })),
+    { url: `${siteUrl}/guides`, lastModified, changeFrequency: 'monthly' as const, priority: 0.6 },
+    ...guides.map((guide) => ({ url: `${siteUrl}/guides/${guide.slug}`, lastModified: new Date(`${guide.updated}T12:00:00Z`), changeFrequency: 'yearly' as const, priority: 0.6, ...(guide.image ? { images: [siteUrl + guide.image.src] } : {}) })),
     ...caseStudies.map((study) => ({ url: `${siteUrl}/work/${study.slug}`, lastModified, images: [siteUrl + study.cover.src], changeFrequency: 'yearly' as const, priority: 0.7 })),
     ...collections.map((collection) => ({ url: `${siteUrl}/collections/${collection.slug}`, lastModified, changeFrequency: 'monthly' as const, priority: 0.7 })),
     ...recentWork.map((p) => ({ url: `${siteUrl}/photography/${p.slug}`, lastModified, images: [siteUrl + p.image], priority: 0.7 })),

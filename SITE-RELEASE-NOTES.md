@@ -1,3 +1,27 @@
+# Morse Media — Update 9.9 (December 7, 2026)
+
+Version 9.9.0. Guides for search: eight practical articles, linked quietly.
+
+- **/guides** index plus eight articles at `/guides/<slug>`:
+  - nashville-photo-spots
+  - real-estate-photography-cost-nashville
+  - real-estate-video-worth-it
+  - twilight-real-estate-photos
+  - video-production-cost-nashville
+  - hiring-a-video-production-company-nashville
+  - headshot-session-guide
+  - short-form-video-for-local-business
+- Each article has an Article schema (author Bradley Morse), an FAQPage schema where it has quick answers, a breadcrumb, a table of contents, a call to action to the matching service page, related guides and sources.
+- **Linked only from the footer** ("Studio → Guides"), not from the main navigation. Listed in the sitemap.
+- Prices quoted in the guides come from `data/proof.ts`, and a test fails if they drift. Permit fees and Cheekwood rules were checked December 2026, with sources listed on the page.
+- Files:
+  - `data/guides.ts` (content)
+  - `app/guides/page.tsx`, `app/guides/[slug]/page.tsx` and `components/GuideText.tsx` (renders `[words](/path)` links)
+  - styles at the end of `app/refinements.css`
+  - `tests/update-9-9.test.ts`
+
+---
+
 # Morse Media — Update 9.8 (December 4, 2026)
 
 Version 9.8.0. Brad's Nashville photographs, shown prominently.
