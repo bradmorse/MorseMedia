@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowRight, MapPin } from 'lucide-react';
 import { areas, getArea } from '@/data/areas';
+import { realEstateTownForArea, realEstateTownPath } from '@/data/real-estate-towns';
 import { servicePackages } from '@/data/proof';
 import { servicePages, servicePath } from '@/data/services';
 import { business } from '@/data/business';
@@ -29,6 +30,7 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
     const service = servicePages.find((page) => page.slug === entry.service);
     return service ? [{ ...entry, service }] : [];
   });
+  const reTown = realEstateTownForArea(slug);
   const packages = area.focus.flatMap((entry) => servicePackages.filter((p) => p.service === entry.service).slice(0, 1));
   const schema = [
     {
@@ -103,6 +105,7 @@ export default async function AreaPage({ params }: { params: Promise<{ slug: str
       <section className="content-section editorial-note">
         <h2>Planning ahead.</h2>
         <p>{area.planningNote} Travel and scheduling details are confirmed with every quote.</p>
+        {reTown && <p><Link className="text-link" href={realEstateTownPath(reTown.slug)}>Listing photos in {reTown.name}: real estate photography for local agents <ArrowRight /></Link></p>}
         <nav className="service-links" aria-label="Other areas served">
           {areas.filter((entry) => entry.slug !== slug).map((entry) => <Link key={entry.slug} href={`/areas/${entry.slug}`}>{entry.name} ↗</Link>)}
         </nav>
