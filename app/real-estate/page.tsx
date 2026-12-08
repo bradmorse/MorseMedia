@@ -13,6 +13,7 @@ import { formatDuration, listings } from '@/data/real-estate-portfolio';
 import { blurPlaceholders } from '@/data/blur-placeholders';
 import { listingPrepPage } from '@/data/listing-prep';
 import { areas } from '@/data/areas';
+import { realEstateTowns, realEstateTownPath } from '@/data/real-estate-towns';
 import { areaServedSchema, business } from '@/data/business';
 import { servicePages } from '@/data/services';
 import { breadcrumbs, jsonLd, pageMetadata, siteUrl, startingPrice } from '@/lib/seo';
@@ -162,6 +163,13 @@ export default function RealEstatePage() {
           ))}
         </div>
         <Link className="text-link re-prep__more" href={listingPrepPage.path}>Full room-by-room checklist to print or send ↗</Link>
+      </section>
+
+      <section className="content-section">
+        <div className="section-heading"><div><p className="eyebrow">Areas</p><h2>Listing photos across the metro.</h2></div><p>Notes on the homes, neighborhoods and listing conditions in each part of Middle Tennessee.</p></div>
+        <nav className="re-areas-links" aria-label="Real estate photography by area">
+          {realEstateTowns.map((town) => <Link key={town.slug} href={realEstateTownPath(town.slug)}>Real estate photography in {town.name}</Link>)}
+        </nav>
       </section>
 
       <section className="content-section re-faq">

@@ -1,3 +1,23 @@
+# Morse Media — Update 9.10 (December 8, 2026)
+
+Version 9.10.0. Real estate photography pages by area, aimed at searches like "real estate photographer Franklin TN".
+
+- **Five pages at `/real-estate/<slug>`:** nashville, franklin-brentwood, hendersonville-gallatin, murfreesboro-smyrna and mt-juliet-lebanon.
+- **Each page is written for its market.** It has its own intro, the kinds of homes found there, tips for listings in that area and its own FAQs. A test fails if a sentence is copied between pages.
+- **What each page shares:** the listing packages, the portfolio cards, the booking form and links to the other areas and to related guides.
+- **Schema:** Service (with areaServed and offers), FAQPage and a breadcrumb.
+- **Linked from:**
+  - /real-estate, in a new "Areas" section before the FAQs
+  - each matching /areas page, under "Planning ahead"
+  - the sitemap
+- **Files:**
+  - `data/real-estate-towns.ts`
+  - `app/real-estate/[town]/page.tsx` (static params, `dynamicParams = false`)
+  - styles at the end of `app/refinements.css`
+  - `tests/update-9-10.test.ts`
+
+---
+
 # Morse Media — Update 9.9 (December 7, 2026)
 
 Version 9.9.0. Guides for search: eight practical articles, linked quietly.

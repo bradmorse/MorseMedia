@@ -764,3 +764,16 @@ h1, h2 { letter-spacing: -.035em; }
 .guide-card span:last-child { color: var(--muted-light); font-size: 15px; line-height: 1.6; }
 @media (hover: hover) { .guide-card:hover .guide-card__image img { transform: scale(1.02); } }
 @media (max-width: 760px) { .guide-body p, .guide-body li { font-size: 17px; } }
+
+/* Update 9.10: real estate pages per area at /real-estate/<slug>. */
+.re-town__hero h1 { max-width: 920px; }
+.re-town__hero .re-stats { margin-top: clamp(34px, 4vw, 54px); }
+.re-town__types { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.re-town__types article p { color: var(--muted-light); line-height: 1.7; }
+.re-town__more { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: clamp(24px, 3vw, 44px); border-top: 1px solid var(--line); }
+.re-town__more ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
+.re-town__more a { color: var(--muted-light); line-height: 1.45; }
+.re-town__more a:hover { color: var(--text); }
+.re-areas-links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 18px; }
+.re-areas-links a { color: var(--muted-light); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
+.re-areas-links a:hover { color: var(--text); }
