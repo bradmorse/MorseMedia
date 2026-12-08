@@ -16,6 +16,10 @@ export type ServicePage = {
   seoDescription: string;
   h1: string;
   faqs?: { question: string; answer: string }[];
+  /** Update 9.11: a longer, local section under the packages, written for the search the page targets. */
+  localCopy?: { heading: string; paragraphs: string[] };
+  /** Update 9.11: slugs from data/guides.ts shown as "Guides" on the page. */
+  guides?: string[];
 };
 
 export const servicePages: ServicePage[] = [
@@ -36,7 +40,17 @@ export const servicePages: ServicePage[] = [
       { question: 'Can you photograph headshots at our office?', answer: 'Yes. A portable studio or natural-light setup comes to your office anywhere in the Nashville area, so the whole team can be photographed in about two hours with one consistent look.' },
       { question: 'How soon will we get the photos?', answer: 'Brand and event galleries are typically delivered within five business days. Event coverage includes a few selects within 24 hours so you can post while the event is still fresh.' },
       { question: 'Can we use the photos in ads and print?', answer: 'Yes. Business-use licensing for your website, social media, email, digital ads and printed marketing is included with every package.' },
+      { question: 'Do you photograph businesses outside Nashville?', answer: 'Yes. Sessions happen across Middle Tennessee, including Franklin, Brentwood, Murfreesboro, Hendersonville, Mt. Juliet and Lebanon. Travel farther out is confirmed with the quote.' },
     ],
+    localCopy: {
+      heading: 'Brand photography for Nashville businesses.',
+      paragraphs: [
+        'Stock photos make a business look like every other business. Real photos of your space, your team and your work are what make people trust you before they ever walk in. Morse Media is the studio of Nashville photographer Bradley Morse, and every session is planned around where the images will be used: the website, social media, ads, menus, proposals or print.',
+        'Clients include restaurants and cafés, salons and studios, medical and professional practices, makers and retailers, and offices that need consistent headshots for a growing team. Sessions happen in your space, on location or around the city, from downtown and the Gulch to East Nashville, Franklin and Cool Springs.',
+        'You talk directly with the photographer from the first call to delivery. The shot list, timing and locations are agreed in advance, so the session runs smoothly and you get a library of images you can use for months.',
+      ],
+    },
+    guides: ['headshot-session-guide', 'nashville-photo-spots'],
   },
   {
     slug: 'video-production',
@@ -47,15 +61,26 @@ export const servicePages: ServicePage[] = [
     deliverables: ['Brand films and commercials', 'Short-form vertical video for social', 'Interview and testimonial videos', 'Event recaps and highlight reels', 'Color grading, captions and audio cleanup'],
     steps: ['Agree the message, audience, runtime and formats.', 'Build a shot plan and film or organize supplied footage.', 'Edit, review and deliver platform-ready versions.'],
     faq: 'Share your target runtime, deadline, where the video will be shown and whether filming is needed. A reference video you like is the fastest way to agree on tone.',
-    seoTitle: 'Nashville Videographer & Video Production',
-    seoDescription: 'Brand films, commercials, social video and event recaps from a Nashville videographer. Short-form video from $1,800, event films from $1,200.',
+    seoTitle: 'Video Production in Nashville, TN',
+    seoDescription: 'Video production in Nashville: brand films, commercials, social video and event recaps, planned, filmed and edited by one studio. Short-form from $1,800.',
     h1: 'Video production & editing in Nashville',
     faqs: [
       { question: 'How much does a brand video cost in Nashville?', answer: 'Short-form videos start at $1,800 for a half-day of filming and a 30–90 second edit with vertical cuts. Full brand films and commercials start at $3,500, and event highlight films start at $1,200.' },
       { question: 'Do you deliver vertical video for Reels and TikTok?', answer: 'Yes. Projects can include vertical cuts sized for Instagram Reels, TikTok and YouTube Shorts alongside the widescreen master for your website.' },
       { question: 'Can you edit footage we already have?', answer: 'Yes. Projects can start with your existing footage. Editing, color, sound and captions are quoted on the amount of material and the final runtime.' },
       { question: 'How long does a video project take?', answer: 'Timelines are agreed in the quote — usually one to two weeks from filming to final delivery, depending on revisions.' },
+      { question: 'Do you film outside Nashville?', answer: 'Yes. Shoots happen across Middle Tennessee, including Franklin, Brentwood, Murfreesboro, Hendersonville, Mt. Juliet and Lebanon. Travel farther out is confirmed with the quote.' },
+      { question: 'Do we need a permit to film in Nashville?', answer: 'Filming on public property, such as parks, streets and city facilities, needs a film permit from the city, and Metro Parks requires its own permit in parks. Shoots inside your own space usually just need the owner’s permission. Locations and any permits are worked out during planning.' },
     ],
+    localCopy: {
+      heading: 'A Nashville video production studio, start to finish.',
+      paragraphs: [
+        'Morse Media is a small video production studio in Nashville run by filmmaker Bradley Morse. You work directly with the person planning, filming and editing your video, from the first call to the final cut, without layers of account managers in between.',
+        'Projects range from one-minute brand films, commercials and recruiting videos to client testimonials, event recaps and a steady stream of vertical clips for Instagram, TikTok and YouTube Shorts. Every project starts with the message and the audience, then the runtime and the formats, so the shoot is planned around what the video has to do.',
+        'Shoots happen across Middle Tennessee: offices and venues downtown and in Midtown, restaurants and shops in East Nashville, practices in Franklin and Cool Springs, and businesses in Murfreesboro, Hendersonville and Mt. Juliet. Footage you already have can be edited too, and every project is delivered in the shapes you need: widescreen for the website, vertical for social and square where it helps.',
+      ],
+    },
+    guides: ['video-production-cost-nashville', 'hiring-a-video-production-company-nashville', 'short-form-video-for-local-business'],
   },
   {
     slug: 'real-estate',
@@ -88,6 +113,14 @@ export const servicePages: ServicePage[] = [
       { question: 'Do you post the content for us?', answer: 'You get organized, platform-ready files to publish on your own schedule or hand to whoever manages your accounts.' },
       { question: 'How much does monthly content cost?', answer: 'Monthly photo and video content starts at $1,400 per month. The final price depends on the number of locations and deliverables.' },
     ],
+    localCopy: {
+      heading: 'Fresh content for Nashville businesses, every month.',
+      paragraphs: [
+        'Most small businesses know they should post more, but there is never time to plan, shoot and edit. A monthly shoot solves that: each month is planned around what is coming up, such as a new menu, a seasonal product, an event or a hiring push, and you get a fresh batch of real photos and short vertical videos ready to post.',
+        'It works especially well for restaurants, cafés, salons, gyms, shops and service businesses around Nashville that post every week and want their feeds to look like the business actually looks today.',
+      ],
+    },
+    guides: ['short-form-video-for-local-business', 'video-production-cost-nashville'],
   },
 ];
 

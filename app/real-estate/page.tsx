@@ -14,6 +14,7 @@ import { blurPlaceholders } from '@/data/blur-placeholders';
 import { listingPrepPage } from '@/data/listing-prep';
 import { areas } from '@/data/areas';
 import { realEstateTowns, realEstateTownPath } from '@/data/real-estate-towns';
+import { getGuide, guidePath } from '@/data/guides';
 import { areaServedSchema, business } from '@/data/business';
 import { servicePages } from '@/data/services';
 import { breadcrumbs, jsonLd, pageMetadata, siteUrl, startingPrice } from '@/lib/seo';
@@ -169,6 +170,10 @@ export default function RealEstatePage() {
         <div className="section-heading"><div><p className="eyebrow">Areas</p><h2>Listing photos across the metro.</h2></div><p>Notes on the homes, neighborhoods and listing conditions in each part of Middle Tennessee.</p></div>
         <nav className="re-areas-links" aria-label="Real estate photography by area">
           {realEstateTowns.map((town) => <Link key={town.slug} href={realEstateTownPath(town.slug)}>Real estate photography in {town.name}</Link>)}
+        </nav>
+        <p className="eyebrow re-guides__label">Guides for agents</p>
+        <nav className="re-areas-links" aria-label="Real estate guides">
+          {['real-estate-photography-cost-nashville', 'real-estate-video-worth-it', 'twilight-real-estate-photos'].flatMap((g) => { const guide = getGuide(g); return guide ? [guide] : []; }).map((guide) => <Link key={guide.slug} href={guidePath(guide.slug)}>{guide.h1}</Link>)}
         </nav>
       </section>
 
