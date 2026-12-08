@@ -1,3 +1,19 @@
+# Morse Media — Update 9.11 (December 8, 2026)
+
+Version 9.11.0. On-page SEO for the searches the site already shows up for, plus internal links.
+
+- **/services/video-production:**
+  - The title is now "Video Production in Nashville, TN" (was "Nashville Videographer & Video Production"), and the description opens with the same phrase. Search Console showed most impressions on "video production nashville" variants, at position about 70.
+  - New section: "A Nashville video production studio, start to finish."
+  - Two new FAQs: filming outside Nashville, and city film permits.
+- **/services/photography:** new section "Brand photography for Nashville businesses." and an FAQ on working outside Nashville.
+- **/services/monthly-content:** new section "Fresh content for Nashville businesses, every month."
+- **Guide links:** each of those service pages now links to its matching guides, and /real-estate links to the three real estate guides under its new Areas section.
+- **New fields in `data/services.ts`:** `localCopy` and `guides`, rendered in `app/services/[slug]/page.tsx`. Styles are at the end of `app/refinements.css`.
+- `tests/update-9-11.test.ts`.
+
+---
+
 # Morse Media — Update 9.10 (December 8, 2026)
 
 Version 9.10.0. Real estate photography pages by area, aimed at searches like "real estate photographer Franklin TN".

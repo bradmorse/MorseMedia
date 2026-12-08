@@ -9,6 +9,7 @@ import { caseStudiesForService } from '@/data/case-studies';
 import CaseStudyGrid from '@/components/CaseStudyGrid';
 import { pageMetadata, siteUrl, jsonLd, breadcrumbs, startingPrice } from '@/lib/seo';
 import { NBSP, dotList, keepTogether } from '@/lib/text';
+import { getGuide, guidePath } from '@/data/guides';
 
 export function generateStaticParams() {
   // Real estate has its own landing page at /real-estate (next.config.ts redirects the old path).
@@ -59,6 +60,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Services', path: '/services' }, { name: s.name, path: `/services/${slug}` }]),
   ];
   const contactHref = `/contact?service=${encodeURIComponent(s.type)}`;
+  const guides = (s.guides ?? []).flatMap((g) => { const guide = getGuide(g); return guide ? [guide] : []; });
   const localAreas = areas.filter((area) => area.focus.some((entry) => entry.service === slug));
 
   return (
@@ -98,6 +100,18 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       )}
       {slug === 'video-production' && showreel.url && (
         <section className="detail-reel" aria-label="Showreel"><VideoEmbed url={showreel.url} title={showreel.title} /></section>
+      )}
+      {s.localCopy && (
+        <section className="service-local" aria-labelledby="service-local-heading">
+          <h2 id="service-local-heading">{s.localCopy.heading}</h2>
+          {s.localCopy.paragraphs.map((p) => <p key={p}>{p}</p>)}
+        </section>
+      )}
+      {guides.length > 0 && (
+        <nav className="service-guides" aria-label="Guides">
+          <p className="eyebrow">Guides</p>
+          <ul>{guides.map((g) => <li key={g.slug}><Link href={guidePath(g.slug)}><small>{g.topic}</small>{g.h1}</Link></li>)}</ul>
+        </nav>
       )}
       <CaseStudyGrid studies={caseStudiesForService(slug)} eyebrow="Recent projects" heading={`${s.type[0].toUpperCase()}${s.type.slice(1)} in practice.`} />
       {s.faqs && s.faqs.length > 0 && (
