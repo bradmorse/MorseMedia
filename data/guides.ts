@@ -878,12 +878,269 @@ export const guides: Guide[] = [
     },
     related: ['video-production-cost-nashville', 'hiring-a-video-production-company-nashville'],
   },
+
+  {
+    slug: 'event-videography-nashville',
+    title: 'Event Videography in Nashville: Planning a Highlight Film',
+    h1: 'Event videography in Nashville: how to plan a highlight film people actually watch.',
+    description: 'How to plan event videography in Nashville: what a highlight film includes, how long it should be, what to tell your videographer before the day, and what it costs for conferences, launches and parties.',
+    eyebrow: 'Video',
+    lead: 'A good event film is planned before the doors open. Here is what to decide ahead of time so the video is ready to share while people are still talking about the event.',
+    published: '2026-12-09',
+    updated: '2026-12-09',
+    topic: 'Video',
+    sections: [
+      {
+        heading: 'What an event highlight film is',
+        paragraphs: [
+          'A highlight film is a short edit, usually one to two minutes, that captures the feel of the day: arrivals, the room filling up, speakers or performers at their best moments, people talking and laughing, and the details you spent months planning. It is cut to music and made to be watched start to finish on a phone.',
+          'It is different from a full recording of every talk. A recording is an archive for people who missed a session; a highlight film is marketing. It sells next year’s tickets, thanks sponsors and shows your team what they pulled off. Many events need both, and it helps to say early which one matters more.',
+        ],
+      },
+      {
+        heading: 'How long it should be',
+        list: [
+          'Main highlight film: 60–120 seconds. Long enough to tell the story of the day, short enough that people finish it.',
+          'Vertical cut for Reels, TikTok and Shorts: 15–45 seconds, with captions.',
+          'Teaser for the next event: 10–20 seconds, cut from the same footage.',
+          'Sponsor or speaker clips: one short piece per sponsor or speaker, if that is part of your agreement with them.',
+        ],
+      },
+      {
+        heading: 'What to tell your videographer before the day',
+        list: [
+          'The run of show, with times for the moments that cannot be missed: the opening, the keynote, an award, a toast, a reveal.',
+          'Who matters most on camera: hosts, sponsors, VIPs, speakers.',
+          'Any branding that has to appear: banners, a step-and-repeat, product on display.',
+          'Where the video will be used, so it can be shot for the right shapes (widescreen for the website, vertical for social).',
+          'Who on your team can answer questions during the event and make introductions.',
+          'Any people or areas that should not be filmed.',
+        ],
+      },
+      {
+        heading: 'Sound and interviews',
+        paragraphs: [
+          'Good audio is what separates a film people watch from one they scroll past. If a speaker or toast belongs in the edit, ask the venue’s AV team in advance whether the videographer can take a feed from the soundboard. Room microphones pick up clinking glasses and conversation.',
+          'Short interviews make highlight films much stronger: two or three guests saying in one sentence why they came or what they got out of it. These work best in a quieter corner, before the main program or during a break, with a clip-on microphone.',
+        ],
+      },
+      {
+        heading: 'Nashville venues and timing',
+        paragraphs: [
+          'Nashville event spaces range from hotel ballrooms and conference halls to rooftops, distilleries, barns outside town and music venues with stage lighting. Each needs a slightly different approach: low-light venues need fast lenses and a careful eye for skin tones under colored stage light, and outdoor events need a plan for the hour before sunset, when everything looks its best.',
+          'Ask your venue about load-in times, where crew can park and whether there are rules on lighting stands or filming during performances. If any part of the shoot happens outdoors on public property, such as a street or a park, check whether you need a city film permit; the [Nashville photo spots guide](/guides/nashville-photo-spots) covers the permit rules.',
+        ],
+      },
+      {
+        heading: 'Photos and video at the same event',
+        paragraphs: [
+          'Many organizers book a photographer and a videographer together. The two can share the run of show, avoid standing in each other’s shots, and deliver a matching set: a gallery for press and social posts and a film for the website and next year’s promotion. Booking both from one studio keeps the look consistent and means one conversation instead of two. The [event photography guide](/guides/event-photography-nashville) covers the photo side.',
+        ],
+      },
+      {
+        heading: 'What it costs',
+        paragraphs: [
+          'Morse Media’s event highlight films start at $1,200 for up to three hours of filming, a 60–120 second film, a vertical cut for social, licensed music and color grading, delivered within seven business days. Longer events, more interviews, multiple camera operators or full-session recordings add to the price, and a written quote spells that out before anything is booked.',
+          'For a fuller picture of how video is priced, see [how much video production costs in Nashville](/guides/video-production-cost-nashville).',
+        ],
+      },
+      {
+        heading: 'Getting the most out of the footage',
+        paragraphs: [
+          'Share the film within a week, while attendees still remember the day and are likely to repost it. Send it to sponsors with a thank-you, put it on your website’s event page and pin it on social media. Save the best clips: the same footage can promote next year’s event, recruit volunteers and show future sponsors what they are buying into.',
+        ],
+      },
+    ],
+    faqs: [
+      { question: 'How long should an event highlight video be?', answer: 'Most event highlight films work best at 60–120 seconds, with a separate 15–45 second vertical cut for social media.' },
+      { question: 'How much does event videography cost in Nashville?', answer: 'Morse Media’s event highlight films start at $1,200 for up to three hours of filming, a 60–120 second edit and a vertical social cut. Longer events and full-session recordings are quoted separately.' },
+      { question: 'How soon after the event will I get the video?', answer: 'Morse Media delivers event highlight films within seven business days, so you can share them while people are still talking about the event.' },
+    ],
+    cta: {
+      heading: 'Film your next event',
+      text: 'Highlight films and vertical cuts for conferences, launches, parties and community events across Middle Tennessee.',
+      href: '/services/video-production',
+      label: 'See video production',
+      secondary: { href: '/contact?service=Event%20coverage', label: 'Ask about your date' },
+    },
+    related: ['event-photography-nashville', 'video-production-cost-nashville', 'short-form-video-for-local-business'],
+  },
+
+  {
+    slug: 'event-photography-nashville',
+    title: 'Event Photography in Nashville: A Guide for Organizers',
+    h1: 'Event photography in Nashville: a planning guide for organizers.',
+    description: 'How to plan event photography in Nashville: the shot list, how many hours of coverage you need, how fast you can get photos for social media, and what event photography costs for conferences, launches and parties.',
+    eyebrow: 'Photography',
+    lead: 'The photos are what people remember an event by, and what you use to sell the next one. A little planning makes sure the right moments get covered.',
+    published: '2026-12-09',
+    updated: '2026-12-09',
+    topic: 'Photography',
+    sections: [
+      {
+        heading: 'Start with how the photos will be used',
+        paragraphs: [
+          'Before you book anyone, list where the photos will go: social posts during and after the event, a recap on your website, a press release, sponsor reports, next year’s brochure, an internal newsletter. Each use needs something slightly different. Social posts need a few strong images fast. Sponsor reports need clear shots of logos and booths. Marketing needs wide shots that show a full, lively room.',
+        ],
+      },
+      {
+        heading: 'A shot list that covers the essentials',
+        list: [
+          'The venue set up and empty, before guests arrive: décor, signage, stage, tables.',
+          'Arrivals and registration, with people greeting each other.',
+          'Wide shots of a full room, taken at the busiest moment.',
+          'Speakers, performers or presenters, from the front and from the side with the audience in frame.',
+          'Candid moments: conversations, laughter, people taking notes or dancing.',
+          'Sponsors, booths and branded details.',
+          'Group photos you have planned: the team, the board, the award winners.',
+          'Food, drinks and the small details that took planning.',
+        ],
+      },
+      {
+        heading: 'How much coverage you need',
+        paragraphs: [
+          'Two hours covers most receptions, launches and networking events: arrivals, the main program and the busiest part of the evening. Half-day and full-day conferences need longer, or coverage focused on the sessions and moments that matter most. Ask yourself which part of the event you would be upset to have no photos of, and make sure that falls inside the booked hours.',
+          'Group photos take longer than people expect. Ten minutes per large group is realistic once you count gathering everyone. Schedule them early, before people leave or loosen their ties.',
+        ],
+      },
+      {
+        heading: 'Fast photos for social media',
+        paragraphs: [
+          'The best time to post about an event is during it or the next morning. Ask for a handful of edited selects within 24 hours so your team can post while attendees are still sharing their own photos, then the full gallery a few days later. If you want photos posted live during the event, plan that with your photographer in advance; it takes time away from shooting.',
+        ],
+      },
+      {
+        heading: 'Lighting in Nashville venues',
+        paragraphs: [
+          'Many of the best Nashville event spaces are dark: music venues, distilleries, restaurants and ballrooms with dimmed lights and colored stage lighting. An experienced event photographer will use fast lenses and, where it suits the mood, a bounced flash that lights faces without flattening the room. Ask to see examples from low-light events, not just bright daytime ones.',
+          'For outdoor events, the hour before sunset is the most flattering light. If you have any control over the schedule, put the group photos or the main toast there.',
+        ],
+      },
+      {
+        heading: 'Day-of tips for organizers',
+        list: [
+          'Send the run of show and a list of must-have people and moments a few days ahead.',
+          'Name one person on your team the photographer can find with questions.',
+          'Point out VIPs, sponsors and speakers, or ask someone to make introductions.',
+          'Let guests know if photos will be used for marketing, and mark anyone who prefers not to be photographed.',
+          'Leave room near the stage for the photographer to move without blocking the view.',
+        ],
+      },
+      {
+        heading: 'Adding video',
+        paragraphs: [
+          'A short highlight film pairs well with event photos: the gallery covers press and social posts, and the film goes on your website and sells next year’s event. Booking both from one studio means one planning call and a matching look. The [event videography guide](/guides/event-videography-nashville) explains what goes into a highlight film.',
+        ],
+      },
+      {
+        heading: 'What it costs',
+        paragraphs: [
+          'Morse Media’s event photography starts at $600 for up to two hours of coverage, with 75+ edited images, a few selects within 24 hours for social media and the full gallery within five business days. Longer events, a second photographer or same-night delivery add to the price, and a written quote spells it out before anything is booked.',
+          'If you also need consistent portraits of your team or speakers, a headshot setup can run alongside the event; the [headshot session guide](/guides/headshot-session-guide) explains how to plan one.',
+        ],
+      },
+    ],
+    faqs: [
+      { question: 'How much does an event photographer cost in Nashville?', answer: 'Morse Media’s event photography starts at $600 for up to two hours of coverage and 75+ edited images, with a few selects delivered within 24 hours.' },
+      { question: 'How many photos should I expect from a two-hour event?', answer: 'Expect 75 or more edited images from two hours of coverage, depending on how much happens during the event.' },
+      { question: 'How fast can I get event photos for social media?', answer: 'Ask for a few edited selects within 24 hours. Morse Media delivers those for social media and the full gallery within five business days.' },
+    ],
+    cta: {
+      heading: 'Coverage for your next event',
+      text: 'Conferences, launches, galas and community events across Nashville and Middle Tennessee.',
+      href: '/services/photography',
+      label: 'See photography services',
+      secondary: { href: '/contact?service=Event%20coverage', label: 'Ask about your date' },
+    },
+    related: ['event-videography-nashville', 'headshot-session-guide', 'nashville-photo-spots'],
+  },
+
+  {
+    slug: 'brand-photography-cost-nashville',
+    title: 'How Much Does Brand Photography Cost in Nashville?',
+    h1: 'How much does brand photography cost in Nashville?',
+    description: 'What brand photography costs in Nashville, what drives the price, what a brand session usually includes, and how to plan one shoot that covers your website, social media and print for months.',
+    eyebrow: 'Photography',
+    lead: 'Brand photos are the ones you use everywhere: your homepage, your social posts, your ads and your press kit. Here is what goes into the price and how to get the most from one session.',
+    published: '2026-12-09',
+    updated: '2026-12-09',
+    topic: 'Photography',
+    sections: [
+      {
+        heading: 'What brand photography is',
+        paragraphs: [
+          'Brand photography is a planned set of images that shows what your business is like: the people, the place, the work and the product. Unlike a single headshot, a brand session produces a library of photos you can use across your website, social media, email, ads and print for months.',
+          'For a restaurant, that might be the kitchen at work, the dining room in evening light and dishes styled for the menu. For a consultant, it is portraits in a few settings, working with clients and detail shots of the tools of the trade. For a shop, it is product, the space and the people behind the counter.',
+        ],
+      },
+      {
+        heading: 'What drives the price',
+        list: [
+          'Time on location: a focused two-hour shoot costs less than a full day across several sites.',
+          'Planning: a shot list and a planning call up front make the shoot faster and the results more useful.',
+          'Number of edited images: 25 strong, consistent images are often worth more than 200 similar ones.',
+          'Locations: one location is simplest; moving between sites takes time.',
+          'People: models, staff scheduling, hair and makeup or a stylist add cost and coordination.',
+          'Usage: photos for your own website and social channels are different from photos for a national ad campaign.',
+        ],
+      },
+      {
+        heading: 'Typical pricing in Nashville',
+        paragraphs: [
+          'Brand photography in Nashville is usually priced as a session or a day rather than per photo. Morse Media’s brand photography sessions start at $950 for up to three hours on location, a planning call and shot list, 25 edited and color-graded images, exports for web, social and print, and licensing for business use.',
+          'If you only need a consistent portrait of each person on your team, a headshot session is the better fit; Morse Media’s headshots and team portraits start at $450 for up to eight people. The [headshot session guide](/guides/headshot-session-guide) covers that option.',
+        ],
+      },
+      {
+        heading: 'What to ask before you book',
+        list: [
+          'How many edited images are included, and what does each extra one cost?',
+          'Is there a planning call and a shot list, or do we figure it out on the day?',
+          'How long until we get the photos?',
+          'Can we use them on our website, social media, ads and print? For how long?',
+          'Can I see full galleries from past brand sessions, not just the best single shots?',
+        ],
+      },
+      {
+        heading: 'Planning one shoot that lasts',
+        paragraphs: [
+          'The best brand sessions are planned around a list of uses. Write down every place the photos will go over the next six to twelve months: homepage banner, about page, service pages, social posts for each month, a launch, a press kit. Then shoot for each one, including horizontal images with space for text on websites and vertical images for stories and Reels.',
+          'Plan a few outfits or looks, tidy the space ahead of time and have your team’s schedule worked out so people are available when the shot list calls for them. A good photographer will help you build this plan on the planning call.',
+        ],
+      },
+      {
+        heading: 'Nashville locations',
+        paragraphs: [
+          'Your own space is usually the best backdrop, because it shows customers where they will be working with you. For portraits or a change of scene, Nashville has plenty of options: the Gulch, Centennial Park, the pedestrian bridge and quieter neighborhood streets in East Nashville and 12 South. Some public places need a permit for paid shoots; the [Nashville photo spots guide](/guides/nashville-photo-spots) lists which ones.',
+        ],
+      },
+      {
+        heading: 'Photos and video together',
+        paragraphs: [
+          'Many businesses now need short video as much as still photos. A shoot planned for both, or a [monthly content plan](/services/monthly-content), can keep your website and social channels supplied without booking a new session every time. The [short-form video guide](/guides/short-form-video-for-local-business) has ideas for what to film.',
+        ],
+      },
+    ],
+    faqs: [
+      { question: 'How much does a brand photoshoot cost in Nashville?', answer: 'Morse Media’s brand photography sessions start at $950 for up to three hours on location, a planning call and shot list, and 25 edited images with business-use licensing.' },
+      { question: 'How many photos do I get from a brand session?', answer: 'Morse Media’s brand sessions include 25 edited, color-graded images, exported for web, social media and print.' },
+      { question: 'Is brand photography different from headshots?', answer: 'Yes. A headshot is one consistent portrait for profiles and team pages. A brand session produces a library of images showing your people, space, work and product for your website, social media and print.' },
+    ],
+    cta: {
+      heading: 'Plan a brand session',
+      text: 'A planned shoot for your website, social channels and print, on location anywhere in the Nashville area.',
+      href: '/services/photography',
+      label: 'See photography services',
+      secondary: { href: '/contact?service=Photography', label: 'Get a quote' },
+    },
+    related: ['headshot-session-guide', 'short-form-video-for-local-business', 'nashville-photo-spots'],
+  },
 ];
 
 export const guidesIndex = {
   path: '/guides',
   title: 'Photo & Video Guides for Nashville Businesses and Agents',
-  description: 'Practical guides from Morse Media: real estate photography costs, listing video, twilight photos, video production pricing, headshots and the best photo spots in Nashville.',
+  description: 'Practical guides from Morse Media: real estate photography costs, listing video, twilight photos, video production pricing, event coverage, brand photography, headshots and the best photo spots in Nashville.',
 };
 
 export const guidePath = (slug: string) => `/guides/${slug}`;

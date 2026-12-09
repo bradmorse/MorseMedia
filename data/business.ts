@@ -5,6 +5,10 @@ export const business = {
   name: 'Morse Media',
   owner: 'Bradley Morse',
   email: 'hello@morsemedia.co',
+  /** Matches the Google Business Profile exactly (name, address area and phone should agree everywhere). */
+  phone: '(603) 393-0517',
+  /** tel: link form of the phone number. */
+  phoneHref: 'tel:+16033930517',
   city: 'Nashville',
   state: 'Tennessee',
   stateCode: 'TN',

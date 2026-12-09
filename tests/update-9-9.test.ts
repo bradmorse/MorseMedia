@@ -11,8 +11,8 @@ const read = (...parts: string[]) => readFileSync(join(process.cwd(), ...parts),
 const knownPaths = new Set(['/', '/real-estate', '/real-estate/listing-photo-checklist', '/portfolio/real-estate', '/guides', '/about', '/contact', ...servicePages.map((s) => `/services/${s.slug}`)]);
 const pathOf = (href: string) => href.split(/[?#]/)[0];
 
-test('update 9.9: eight guides with unique slugs, titles and descriptions', () => {
-  assert.equal(guides.length, 8);
+test('update 9.9: at least eight guides with unique slugs, titles and descriptions', () => {
+  assert.ok(guides.length >= 8);
   for (const key of ['slug', 'title', 'description'] as const) assert.equal(new Set(guides.map((g) => g[key])).size, guides.length, key);
   for (const g of guides) {
     assert.match(g.slug, /^[a-z0-9-]+$/);
