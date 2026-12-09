@@ -74,13 +74,14 @@ const organizationSchema = {
       image: `${siteUrl}/images/og/autumn-overlook.jpg`,
       description: `A ${business.city} photography and video studio offering brand, headshot, event and real estate photography, video production and monthly content${PRINT_SHOP_ENABLED ? ', plus fine-art photography prints' : ''}.`,
       email: business.email,
+      telephone: business.phone,
       founder: { '@type': 'Person', name: business.owner },
       address: { '@type': 'PostalAddress', addressLocality: business.city, addressRegion: business.stateCode, addressCountry: 'US' },
       areaServed: areaServedSchema(),
       // The Google Business Profile, so search engines connect the site and the Maps listing.
       sameAs: [business.google.profileUrl],
       hasMap: business.google.profileUrl,
-      contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', email: business.email, areaServed: 'US', availableLanguage: 'English' },
+      contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', email: business.email, telephone: business.phone, areaServed: 'US', availableLanguage: 'English' },
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: 'Photography & video services',

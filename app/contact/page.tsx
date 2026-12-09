@@ -34,6 +34,7 @@ export default function ContactPage() {
             <li><span><strong>One planned shoot</strong>Then edited files delivered ready for your website, social channels and listings.</span></li>
           </ol>
           <a className="contact-email" href={`mailto:${business.email}`}>{business.email}</a>
+          <a className="contact-phone" href={business.phoneHref}>{business.phone}</a>
           <div className="contact-details"><span>Based in {business.base}</span><span>Serving {business.region}</span><span>Available for travel</span></div>
           <p className="contact-review">Worked together already? <a href="/review" target="_blank" rel="noopener">Leave a Google review <span className="sr-only">(opens in a new tab)</span>↗</a></p>
         </div>

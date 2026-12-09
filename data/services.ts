@@ -50,7 +50,7 @@ export const servicePages: ServicePage[] = [
         'You talk directly with the photographer from the first call to delivery. The shot list, timing and locations are agreed in advance, so the session runs smoothly and you get a library of images you can use for months.',
       ],
     },
-    guides: ['headshot-session-guide', 'nashville-photo-spots'],
+    guides: ['brand-photography-cost-nashville', 'event-photography-nashville', 'headshot-session-guide', 'nashville-photo-spots'],
   },
   {
     slug: 'video-production',
@@ -80,7 +80,7 @@ export const servicePages: ServicePage[] = [
         'Shoots happen across Middle Tennessee: offices and venues downtown and in Midtown, restaurants and shops in East Nashville, practices in Franklin and Cool Springs, and businesses in Murfreesboro, Hendersonville and Mt. Juliet. Footage you already have can be edited too, and every project is delivered in the shapes you need: widescreen for the website, vertical for social and square where it helps.',
       ],
     },
-    guides: ['video-production-cost-nashville', 'hiring-a-video-production-company-nashville', 'short-form-video-for-local-business'],
+    guides: ['video-production-cost-nashville', 'hiring-a-video-production-company-nashville', 'event-videography-nashville', 'short-form-video-for-local-business'],
   },
   {
     slug: 'real-estate',

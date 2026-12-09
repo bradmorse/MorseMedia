@@ -788,3 +788,7 @@ h1, h2 { letter-spacing: -.035em; }
 .service-guides li a:hover { border-color: var(--muted); }
 .service-guides small { color: var(--muted); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
 .re-guides__label { margin-top: 30px; }
+
+/* Update 9.12: phone number beside the email on the contact page (matches the Google Business Profile). */
+.contact-phone { display: block; width: fit-content; margin-top: 10px; padding-bottom: 3px; border-bottom: 1px solid var(--line-strong); color: var(--muted); font-size: clamp(16px, 1.6vw, 20px); }
+.contact-phone:hover, .contact-phone:focus-visible { color: var(--text, inherit); }

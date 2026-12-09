@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ArrowRight, Mail, Menu, Search, ShoppingBag, X } from 'lucide-react';
+import { ArrowRight, Mail, Menu, Phone, Search, ShoppingBag, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { collections, finishOptions, products } from '@/data/site';
 import { recentWork } from '@/data/recent-work';
@@ -156,6 +156,7 @@ export function Header({ storeOpen = false }: { storeOpen?: boolean }) {
           <Link className="button button--solid mobile-menu__cta" href={quoteHref} onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>Get a quote</Link>
           <p>{dotList(['Photography and cinematic video', business.baseShort])}</p>
           <a href={`mailto:${business.email}`} tabIndex={menuOpen ? 0 : -1}>{business.email}</a>
+          <a href={business.phoneHref} tabIndex={menuOpen ? 0 : -1}>{business.phone}</a>
         </div>
       </div>
 
@@ -234,6 +235,7 @@ export function Footer() {
         <Link href={quoteHref}>Get a quote</Link>
         <Link href="/contact?service=Image%20licensing">License an image</Link>
         <a href={`mailto:${business.email}`}><Mail /> {business.email}</a>
+        <a href={business.phoneHref}><Phone /> {business.phone}</a>
         <a href={business.google.profileUrl} target="_blank" rel="noopener">Morse Media on Google <span className="sr-only">(opens in a new tab)</span>↗</a>
       </div>
       <div className="site-footer__bottom">
