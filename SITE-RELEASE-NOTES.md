@@ -1,3 +1,30 @@
+# Morse Media — Update 9.13 (December 11, 2026)
+
+Version 9.13.0. A vertical hero film for phones, new video production pages aimed at the searches the site already appears for, and UI, speed and structured-data fixes.
+
+- **Vertical hero film on phones:**
+  - Phones up to 767 px wide (`heroFilm.mobileQuery` in `data/hero.ts`) now play `hero-film-vertical-v3.mp4`: 720 × 1280, a 9:16 slice of the 4K original with no letterbox bars, so the film fills the screen. It is the vertical cut from Update 8, re-encoded once with square pixels (3.7 MB).
+  - Its first frame, `hero-film-poster-vertical-v3.webp`, is the phone poster, served through `<picture>`, so phones never download or flash the wide poster with bars. Tablets, laptops and sideways phones keep the full 16:9 frame with its bars.
+  - Rotating a phone past the breakpoint swaps the film. `hero-film-portrait-v2.mp4` (the barred phone cut) is removed.
+  - The poster is fetched at high priority. The site no longer preloads it, because preload hints travelled with every prefetch of the home page and downloaded the poster on other pages.
+- **Video production pages:** Search Console showed "video production nashville" searches, plus corporate, commercial and social media variants, landing on the video page at positions 70–90.
+  - Three new pages at `/services/video-production/<slug>`: corporate-video, commercial-video and social-media-video. Each has its own uses, process, deliverables, packages, FAQs, guides and Service, FAQPage and breadcrumb schema. Content is in `data/video-types.ts`.
+  - /services/video-production adds a "Kinds of video" section linking them, and "Watch the work": the barn-home listing tour and the short film, with VideoObject schema and video sitemap entries (`data/video-work.ts`).
+  - /services links the three pages under the video card.
+- **Photography page:** retitled "Commercial & Brand Photographer in Nashville", with a matching H1 and description, for the "commercial photography/photographer" searches it gets.
+- **Search snippets:** guide titles that would pass 60 characters with " | Morse Media" drop the suffix, so the searched words stay visible.
+- **Structured data:** Bradley Morse is one Person entity (`#bradley-morse`), referenced as the business founder and as the author of every guide.
+- **UI and UX:**
+  - Phones get a slim "Call / Get a quote" bar after the first screen. It hides near the footer and never appears on /contact or /checkout (`components/MobileActionBar.tsx`).
+  - The home services grid is one column on phones.
+  - The home closing CTA shows the phone number next to the email.
+  - The guide byline link is underlined (WCAG 1.4.1).
+  - The silent short film's play button doesn't promise sound.
+- **Measured locally (Lighthouse, mobile):** home performance 80 → 93 (LCP 3.4 s → 2.6 s); guide accessibility 96 → 100; the new pages score 99 / 100 / 96 / 100.
+- `tests/update-9-13.test.ts`; `tests/hero-video.test.ts` updated.
+
+---
+
 # Morse Media — Update 9.11 (December 8, 2026)
 
 Version 9.11.0. On-page SEO for the searches the site already shows up for, plus internal links.

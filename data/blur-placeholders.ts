@@ -2,6 +2,7 @@
 // 12px previews of each photo, blurred by next/image while the full photo loads.
 
 export const blurPlaceholders: Record<string, string> = {
+  '/images/hero/hero-film-poster-vertical-v3.webp': 'data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADwAQCdASoHAAwAA4BaJagCdAEfbqhVD+AA/ryIdQDD+sgwP8AyXC4KHNcH1sOTVvRq0xpvw0AAAA==',
   '/images/hero/hero-film-poster-v2.webp': 'data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAACwAQCdASoMAAcAA4BaJQBOgCHXTZyAAP7mC34IWT7h7mnBANhX3l0KovTZb5kLI41ZYI9iNRR2dgAAAAA=',
   '/images/photos/abandoned-ward.webp': 'data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAACwAQCdASoMAAcAA4BaJZwAAtz7ehXgAP71jwZ3td23Gc8KxWFM5NjlaCgAAA==',
   '/images/photos/after-hours-room.webp': 'data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADQAQCdASoJAAwAA4BaJZwAAudvFpJZUAD+9LegYdBZx7AUeCj9GhaKjuw7ZKIgCpfU7+IyBwAAAA==',

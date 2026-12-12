@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
+import type { CSSProperties } from 'react';
 import { pageMetadata } from '@/lib/seo';
-import Image from 'next/image';
+import Image, { getImageProps } from 'next/image';
 import { blurProps, placeholdersFor } from '@/lib/blur';
 import Link from 'next/link';
 import { ArrowRight, CalendarDays, Camera, Clapperboard, Home, Play } from 'lucide-react';
@@ -59,12 +60,35 @@ const reasons = [
   { title: 'Fast, organized delivery', copy: 'Listing photos within 48 hours and galleries in about five business days, sized for every platform.' },
 ];
 
+/**
+ * The hero poster is art-directed: phones (heroFilm.mobileQuery) load the vertical film's first frame, wider screens
+ * the wide frame with its letterbox bars, so neither downloads the other's image and phones never flash the bars.
+ */
+function HeroPoster() {
+  const common = { alt: heroFilm.posterAlt, fill: true, sizes: '100vw', loading: 'eager', fetchPriority: 'high' } as const;
+  const wide = getImageProps({ ...common, src: heroFilm.poster, ...blurProps(heroFilm.poster) }).props;
+  const vertical = getImageProps({ ...common, src: heroFilm.verticalPoster }).props;
+  // No ReactDOM.preload here on purpose: preload hints travel with the page's prefetch payload, so every page with
+  // a link to the home page would download the poster. The <img> is in the first HTML with fetchpriority=high.
+  return (
+    <picture>
+      <source media={heroFilm.mobileQuery} srcSet={vertical.srcSet} sizes={vertical.sizes} />
+      {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text -- art direction needs <picture>; props come from getImageProps */}
+      <img {...wide} className="hero__image hero__image--film" />
+    </picture>
+  );
+}
+
+/** Blurred preview of the vertical poster for phones (see .hero__image--film in refinements.css). */
+const verticalBlur = blurProps(heroFilm.verticalPoster).blurDataURL;
+const heroBlurStyle = verticalBlur ? ({ '--hero-blur-phone': `url("${verticalBlur}")` } as CSSProperties) : undefined;
+
 export default function HomePage() {
   const storeOpen = storeIsOpen();
   return (
     <>
-      <section className="hero">
-        <Image className="hero__image hero__image--film" src={heroFilm.poster} alt={heroFilm.posterAlt} fill priority sizes="100vw" {...blurProps(heroFilm.poster)} />
+      <section className="hero" style={heroBlurStyle}>
+        <HeroPoster />
         <HeroVideo />
         <div className="hero__shade" />
         <div className="hero__copy">
@@ -238,7 +262,10 @@ export default function HomePage() {
                 <Link className="button button--solid" href={quoteHref}>Get a quote</Link>
                 <Link className="text-link" href="/services#packages">Packages &amp; pricing <ArrowRight /></Link>
               </div>
-              <a className="home-cta__email" href={`mailto:${business.email}`}>{business.email}</a>
+              <p className="home-cta__contact">
+                <a className="home-cta__email" href={`mailto:${business.email}`}>{business.email}</a>
+                <a className="home-cta__email" href={business.phoneHref}>{business.phone}</a>
+              </p>
             </div>
           </section>
         </>

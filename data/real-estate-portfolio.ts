@@ -29,6 +29,8 @@ export type ListingVideo = {
   height: number;
   duration: number; // seconds
   uploadDate: string; // YYYY-MM-DD
+  /** false for silent films, so the play button doesn't promise sound. */
+  hasSound?: boolean;
 };
 
 export type Listing = {

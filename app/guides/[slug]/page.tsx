@@ -15,9 +15,18 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const guide = getGuide(slug);
   if (!guide) return {};
-  return guide.image
+  const metadata = guide.image
     ? pageMetadata(guide.title, guide.description, guidePath(slug), guide.image.src, guide.image.alt)
     : pageMetadata(guide.title, guide.description, guidePath(slug));
+  // Update 9.13: search results cut titles at about 60 characters. Long guide titles drop the " | Morse Media"
+  // suffix so the words people searched for stay visible (the site name still shows above the result).
+  return guideTitleFits(guide.title) ? metadata : { ...metadata, title: { absolute: guide.title } };
+}
+
+const BRAND_SUFFIX = ' | Morse Media';
+/** True when the guide's title still fits in a search result with the brand suffix added. */
+function guideTitleFits(title: string) {
+  return (title + BRAND_SUFFIX).length <= 60;
 }
 
 function Figure({ image, priority = false }: { image: GuideImage; priority?: boolean }) {
@@ -50,7 +59,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       image: siteUrl + (guide.image?.src ?? brandShareImage),
       datePublished: guide.published,
       dateModified: guide.updated,
-      author: { '@type': 'Person', name: business.owner, url: `${siteUrl}/about` },
+      author: { '@type': 'Person', '@id': `${siteUrl}/#bradley-morse`, name: business.owner, url: `${siteUrl}/about` },
       publisher: { '@id': `${siteUrl}/#business` },
     },
     ...(guide.faqs?.length ? [{

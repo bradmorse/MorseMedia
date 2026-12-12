@@ -10,6 +10,11 @@ import CaseStudyGrid from '@/components/CaseStudyGrid';
 import { pageMetadata, siteUrl, jsonLd, breadcrumbs, startingPrice } from '@/lib/seo';
 import { NBSP, dotList, keepTogether } from '@/lib/text';
 import { getGuide, guidePath } from '@/data/guides';
+import ListingVideo from '@/components/ListingVideo';
+import { videoWork } from '@/data/video-work';
+import { videoTypePath, videoTypes } from '@/data/video-types';
+import { isoDuration } from '@/data/real-estate-portfolio';
+import { blurProps } from '@/lib/blur';
 
 export function generateStaticParams() {
   // Real estate has its own landing page at /real-estate (next.config.ts redirects the old path).
@@ -58,6 +63,20 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       mainEntity: s.faqs.map((faq) => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })),
     }] : []),
     breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Services', path: '/services' }, { name: s.name, path: `/services/${slug}` }]),
+    // Update 9.13: the video page shows real video work; describe each film for video search.
+    ...(slug === 'video-production' ? videoWork.map((work) => ({
+      '@context': 'https://schema.org',
+      '@type': 'VideoObject',
+      name: work.title,
+      description: work.video.description,
+      thumbnailUrl: siteUrl + work.video.poster,
+      contentUrl: siteUrl + work.video.src,
+      uploadDate: work.video.uploadDate,
+      duration: isoDuration(work.video.duration),
+      width: work.video.width,
+      height: work.video.height,
+      creator: { '@id': `${siteUrl}/#business` },
+    })) : []),
   ];
   const contactHref = `/contact?service=${encodeURIComponent(s.type)}`;
   const guides = (s.guides ?? []).flatMap((g) => { const guide = getGuide(g); return guide ? [guide] : []; });
@@ -96,6 +115,36 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               <Link className="text-link" href={`/contact?service=${encodeURIComponent(p.inquiry)}`}>Ask about this package ↗</Link>
             </div>
           ))}
+        </section>
+      )}
+      {slug === 'video-production' && (
+        <nav className="video-types-nav" aria-labelledby="video-types-heading">
+          <h2 id="video-types-heading">Kinds of video.</h2>
+          <ul>
+            {videoTypes.map((type) => (
+              <li key={type.slug}>
+                <Link href={videoTypePath(type.slug)}><strong>{type.h1}</strong><span>{type.lead}</span></Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+      {slug === 'video-production' && videoWork.length > 0 && (
+        <section className="video-work" aria-labelledby="video-work-heading">
+          <p className="eyebrow">Recent video work</p>
+          <h2 id="video-work-heading">Watch the work.</h2>
+          <div className="video-work__grid">
+            {videoWork.map((work) => (
+              <div className="video-work__item" key={work.title}>
+                <ListingVideo video={work.video} listingTitle={work.title} sizes="(max-width: 900px) 100vw, 640px" placeholder={blurProps(work.video.poster).blurDataURL} />
+                <p className="eyebrow">{work.eyebrow}</p>
+                <h3>{work.title}</h3>
+                <p>{work.summary}</p>
+                {work.link && <Link className="text-link" href={work.link.href}>{work.link.label} ↗</Link>}
+              </div>
+            ))}
+          </div>
+          <p className="video-work__more">Client video for regional retailers, including promotions, product features and social edits for Love’s Bedding &amp; Furniture, is in the <Link href="/portfolio">portfolio</Link>.</p>
         </section>
       )}
       {slug === 'video-production' && showreel.url && (

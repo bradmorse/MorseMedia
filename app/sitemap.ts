@@ -9,9 +9,14 @@ import { PRINT_SHOP_ENABLED, printShopPaths } from '@/data/features';
 import { nashvillePhotos } from '@/data/nashville';
 import { guides } from '@/data/guides';
 import { realEstateTowns } from '@/data/real-estate-towns';
+import { videoTypes, videoTypePath } from '@/data/video-types';
+import { videoWork } from '@/data/video-work';
 
 const siteUrl = 'https://www.morsemedia.co';
 const lastModified = new Date('2026-10-29');
+/** Pages whose content changed in Update 9.13 (December 11, 2026). */
+const update913 = new Date('2026-12-11T12:00:00Z');
+const changedInUpdate913 = new Set(['', '/services', '/services/photography', '/services/video-production']);
 
 /** True for URLs that belong to the paused print shop (see data/features.ts). */
 const isPrintShopUrl = (path: string) => printShopPaths.some((base) => path === base || path.startsWith(`${base}/`));
@@ -48,8 +53,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const entries: MetadataRoute.Sitemap = [
-    ...staticPages.map((page) => ({ url: `${siteUrl}${page.path || '/'}`, lastModified, changeFrequency: page.changeFrequency, priority: page.priority, ...(page.path === '/portfolio/real-estate' ? { images: listings.flatMap((listing) => listing.photos.map((photo) => siteUrl + photo.src)), videos: listingVideos } : {}), ...(page.path === '' || page.path === '/' || page.path === '/portfolio' ? { images: nashvillePhotos.map((photo) => siteUrl + photo.image) } : {}) })),
-    ...servicePages.filter((s) => s.slug !== 'real-estate').map((s) => ({ url: `${siteUrl}/services/${s.slug}`, lastModified, changeFrequency: 'monthly' as const, priority: 0.85 })),
+    ...staticPages.map((page) => ({ url: `${siteUrl}${page.path || '/'}`, lastModified: changedInUpdate913.has(page.path) ? update913 : lastModified, changeFrequency: page.changeFrequency, priority: page.priority, ...(page.path === '/portfolio/real-estate' ? { images: listings.flatMap((listing) => listing.photos.map((photo) => siteUrl + photo.src)), videos: listingVideos } : {}), ...(page.path === '' || page.path === '/' || page.path === '/portfolio' ? { images: nashvillePhotos.map((photo) => siteUrl + photo.image) } : {}) })),
+    ...servicePages.filter((s) => s.slug !== 'real-estate').map((s) => ({
+      url: `${siteUrl}/services/${s.slug}`,
+      lastModified: changedInUpdate913.has(`/services/${s.slug}`) ? update913 : lastModified,
+      changeFrequency: 'monthly' as const,
+      priority: 0.85,
+      // The video page shows real video work (Update 9.13), listed here for video search.
+      ...(s.slug === 'video-production' ? { videos: videoWork.map((work) => ({
+        title: work.title,
+        thumbnail_loc: siteUrl + work.video.poster,
+        description: work.video.description,
+        content_loc: siteUrl + work.video.src,
+        duration: Math.round(work.video.duration),
+        publication_date: work.video.uploadDate,
+      })) } : {}),
+    })),
+    ...videoTypes.map((type) => ({ url: siteUrl + videoTypePath(type.slug), lastModified: update913, changeFrequency: 'monthly' as const, priority: 0.8 })),
     ...areas.map((area) => ({ url: `${siteUrl}/areas/${area.slug}`, lastModified, changeFrequency: 'monthly' as const, priority: 0.7 })),
     ...realEstateTowns.map((town) => ({ url: `${siteUrl}/real-estate/${town.slug}`, lastModified: new Date('2026-12-08T12:00:00Z'), changeFrequency: 'monthly' as const, priority: 0.8 })),
     { url: `${siteUrl}/guides`, lastModified, changeFrequency: 'monthly' as const, priority: 0.6 },

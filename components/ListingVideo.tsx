@@ -49,7 +49,7 @@ export default function ListingVideo({ video, listingTitle, placeholder, sizes =
             />
             <span className="listing-video__play" aria-hidden="true"><Play /></span>
             {/* The visible label is the button's accessible name: "Play Video tour, 1:30, with sound". */}
-            <span className="listing-video__label"><span className="sr-only">Play </span><strong>{video.title}</strong><small><span className="sr-only">, </span>{length}, with sound</small></span>
+            <span className="listing-video__label"><span className="sr-only">Play </span><strong>{video.title}</strong><small><span className="sr-only">, </span>{length}{video.hasSound === false ? '' : ', with sound'}</small></span>
           </button>
         )}
       </div>

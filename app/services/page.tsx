@@ -4,6 +4,7 @@ import { servicePages, servicePath } from '@/data/services';
 import { servicePackages, showreel, testimonials } from '@/data/proof';
 import { business, areaServedSchema } from '@/data/business';
 import VideoEmbed from '@/components/VideoEmbed';
+import { videoTypePath, videoTypes } from '@/data/video-types';
 import { ArrowRight, CalendarDays, Camera, Check, Clapperboard, Home, Layers } from 'lucide-react';
 import { breadcrumbs, jsonLd, pageMetadata, siteUrl } from '@/lib/seo';
 import styles from './services.module.css';
@@ -44,6 +45,7 @@ const services = [
       'Morse Media shapes a project from early concept through final delivery, combining careful shooting, pacing, sound and editing into video that feels polished without losing authenticity.',
     deliverables: ['Creative direction and shot planning', 'On-location filming and interviews', 'Brand films and commercial edits', 'Vertical cuts for Reels, TikTok and Shorts', 'Color grading, captions and audio cleanup'],
     bestFor: 'Brand films, product features, testimonials, recruiting, events and social.',
+    more: videoTypes.map((type) => ({ href: videoTypePath(type.slug), label: type.name })),
   },
   {
     id: 'real-estate',
@@ -167,7 +169,7 @@ export default function ServicesPage() {
           </div>
 
           <div className={styles.serviceList}>
-            {services.map(({ id, number, icon: Icon, title, lead, description, deliverables, bestFor }) => (
+            {services.map(({ id, number, icon: Icon, title, lead, description, deliverables, bestFor, more }) => (
               <article className={styles.serviceCard} id={id} key={id}>
                 <div className={styles.serviceTopline}>
                   <span>{number}</span>
@@ -189,6 +191,11 @@ export default function ServicesPage() {
                     <p>{bestFor}</p>
                   </div>
                   <Link href={servicePath(id)} className={styles.cardLink}>More on {title.toLowerCase()} <ArrowRight /></Link>
+                  {more && (
+                    <ul className="service-card-more" aria-label={`Kinds of ${title.toLowerCase()}`}>
+                      {more.map((link) => <li key={link.href}><Link href={link.href}>{link.label}</Link></li>)}
+                    </ul>
+                  )}
                 </div>
               </article>
             ))}
