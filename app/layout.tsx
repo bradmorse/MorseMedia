@@ -6,6 +6,7 @@ import './refinements.css';
 import AnalyticsEvents from '@/components/AnalyticsEvents';
 import { CartProvider } from '@/components/CartProvider';
 import { Footer, Header } from '@/components/SiteChrome';
+import MobileActionBar from '@/components/MobileActionBar';
 import { storeIsOpen } from '@/lib/store-readiness';
 import { shareImage } from '@/lib/seo';
 import { areaServedSchema, business } from '@/data/business';
@@ -75,7 +76,7 @@ const organizationSchema = {
       description: `A ${business.city} photography and video studio offering brand, headshot, event and real estate photography, video production and monthly content${PRINT_SHOP_ENABLED ? ', plus fine-art photography prints' : ''}.`,
       email: business.email,
       telephone: business.phone,
-      founder: { '@type': 'Person', name: business.owner },
+      founder: { '@id': `${siteUrl}/#bradley-morse` },
       address: { '@type': 'PostalAddress', addressLocality: business.city, addressRegion: business.stateCode, addressCountry: 'US' },
       areaServed: areaServedSchema(),
       // The Google Business Profile, so search engines connect the site and the Maps listing.
@@ -90,8 +91,18 @@ const organizationSchema = {
           itemOffered: { '@type': 'Service', name: service.name, url: siteUrl + servicePath(service.slug) },
         })),
       },
-      knowsAbout: ['Brand photography', 'Headshot photography', 'Event photography', 'Real estate photography', 'Real estate video', 'Video production', 'Videography', 'Fine art photography'],
+      knowsAbout: ['Commercial photography', 'Brand photography', 'Headshot photography', 'Event photography', 'Real estate photography', 'Real estate video', 'Video production', 'Corporate video production', 'Commercial video production', 'Social media video', 'Videography', 'Fine art photography'],
       priceRange: '$$',
+    },
+    {
+      '@type': 'Person',
+      '@id': `${siteUrl}/#bradley-morse`,
+      name: business.owner,
+      jobTitle: 'Photographer and filmmaker',
+      url: `${siteUrl}/about`,
+      worksFor: { '@id': `${siteUrl}/#business` },
+      homeLocation: { '@type': 'City', name: `${business.city}, ${business.stateCode}` },
+      knowsAbout: ['Commercial photography', 'Brand photography', 'Real estate photography', 'Video production', 'Corporate video', 'Cinematography', 'Video editing'],
     },
     {
       '@type': 'WebSite',
@@ -117,6 +128,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <Header storeOpen={storeOpen} />
           <main id="main-content">{children}</main>
           <Footer />
+          <MobileActionBar />
         </CartProvider>
         {GA_ID && (
           <>

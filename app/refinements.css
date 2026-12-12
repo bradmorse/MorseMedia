@@ -792,3 +792,82 @@ h1, h2 { letter-spacing: -.035em; }
 /* Update 9.12: phone number beside the email on the contact page (matches the Google Business Profile). */
 .contact-phone { display: block; width: fit-content; margin-top: 10px; padding-bottom: 3px; border-bottom: 1px solid var(--line-strong); color: var(--muted); font-size: clamp(16px, 1.6vw, 20px); }
 .contact-phone:hover, .contact-phone:focus-visible { color: var(--text, inherit); }
+
+/* ── Update 9.13 — vertical hero film on phones — December 11, 2026 ───────── */
+
+/* Phones load the vertical poster through <picture>; swap the wide poster's blurred preview for the vertical one. */
+@media (max-width: 767px) {
+  .hero__image--film { background-image: var(--hero-blur-phone, none) !important; }
+}
+
+/* Guide byline: the author link is underlined, not told apart by color alone (WCAG 1.4.1). */
+.guide-byline a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+
+/* Home services on phones: one card per row so the copy and links have room (two columns were ~150 px wide). */
+@media (max-width: 560px) {
+  .studio-services { grid-template-columns: 1fr; }
+  .studio-services article { min-height: 0; border-right: 0; border-bottom: 1px solid var(--line-strong); }
+  .studio-services article:last-child { border-bottom: 0; }
+  .studio-services h3 { margin-top: 18px; }
+  .studio-services a { font-size: 10px; padding: 8px 0; }
+}
+
+/* Video production: kinds of video (links to /services/video-production/<slug>). */
+.video-types-nav { margin: 0 0 clamp(48px, 6vw, 80px); }
+.video-types-nav h2 { margin: 0 0 18px; font-size: clamp(28px, 3vw, 40px); font-weight: 300; }
+.video-types-nav ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px; }
+.video-types-nav a { display: grid; gap: 10px; height: 100%; padding: 22px 24px; border: 1px solid var(--line); background: var(--panel); color: var(--text); transition: border-color .2s ease; }
+.video-types-nav a:hover, .video-types-nav a:focus-visible { border-color: var(--muted); }
+.video-types-nav strong { font-size: 19px; font-weight: 400; line-height: 1.25; }
+.video-types-nav span { color: var(--muted-light); font-size: 14px; line-height: 1.6; }
+
+/* Video production: recent video work. */
+.video-work { margin: 0 0 clamp(48px, 6vw, 80px); }
+.video-work > h2 { margin: 6px 0 24px; font-size: clamp(28px, 3vw, 40px); font-weight: 300; }
+.video-work__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: clamp(22px, 3vw, 36px); }
+.video-work__item h3 { margin: 4px 0 8px; font-size: 21px; font-weight: 400; }
+.video-work__item p:not(.eyebrow) { margin: 0 0 10px; color: var(--muted-light); font-size: 15px; line-height: 1.65; }
+.video-work__more { margin: 24px 0 0; color: var(--muted-light); font-size: 15px; }
+.video-work__more a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--accent); }
+
+/* Video type pages (corporate, commercial, social media). */
+.video-uses { margin: clamp(48px, 6vw, 80px) 0 0; }
+.video-uses h2 { margin: 0 0 20px; font-size: clamp(28px, 3vw, 40px); font-weight: 300; }
+.video-uses ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; }
+.video-uses li { padding: 22px 24px; border: 1px solid var(--line); background: var(--panel); }
+.video-uses h3 { margin: 0 0 8px; font-size: 18px; font-weight: 400; }
+.video-uses p { margin: 0; color: var(--muted-light); font-size: 15px; line-height: 1.65; }
+.video-type .service-detail-grid { margin-top: clamp(40px, 5vw, 64px); }
+.video-type-links { list-style: none; padding: 0; }
+.video-type-links a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+.video-type .detail-actions .text-link { white-space: nowrap; }
+
+/* /services: links to the kinds of video under the video production card. */
+.service-card-more { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 18px; width: 100%; margin: 14px 0 0; padding: 0; }
+.service-card-more li { white-space: nowrap; }
+.service-card-more a { color: var(--muted-light); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+.service-card-more a:hover, .service-card-more a:focus-visible { color: var(--text); }
+
+/* Home CTA: email and phone side by side. */
+.home-cta__contact { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; }
+
+/* Update 9.13: sticky "Call / Get a quote" bar on phones (components/MobileActionBar.tsx). */
+.mobile-action-bar { display: none; }
+@media (max-width: 760px) {
+  .mobile-action-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: center;
+    padding: 10px var(--page-pad) calc(10px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line-strong);
+    background: rgba(13, 20, 18, .92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    transform: translateY(110%); transition: transform .28s ease; pointer-events: none;
+  }
+  .mobile-action-bar--visible { transform: none; pointer-events: auto; }
+  .mobile-action-bar__call {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px;
+    border: 1px solid var(--line-strong); color: var(--text); font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+  }
+  .mobile-action-bar__call svg { width: 15px; height: 15px; }
+  .mobile-action-bar__quote { min-height: 44px; justify-content: center; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) { .mobile-action-bar { transition: none; } }
