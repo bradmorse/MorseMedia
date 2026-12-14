@@ -1,3 +1,5 @@
+import { videoTypes, videoTypePath } from '../data/video-types';
+import { photoTypes, photoTypePath } from '../data/photo-types';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -8,7 +10,7 @@ import { servicePages } from '../data/services';
 import sitemap from '../app/sitemap';
 
 const read = (...parts: string[]) => readFileSync(join(process.cwd(), ...parts), 'utf8');
-const knownPaths = new Set(['/', '/real-estate', '/real-estate/listing-photo-checklist', '/portfolio/real-estate', '/guides', '/about', '/contact', ...servicePages.map((s) => `/services/${s.slug}`)]);
+const knownPaths = new Set(['/', '/real-estate', '/real-estate/listing-photo-checklist', '/portfolio/real-estate', '/guides', '/about', '/contact', ...servicePages.map((s) => `/services/${s.slug}`), ...videoTypes.map((t) => videoTypePath(t.slug)), ...photoTypes.map((t) => photoTypePath(t.slug))]);
 const pathOf = (href: string) => href.split(/[?#]/)[0];
 
 test('update 9.9: at least eight guides with unique slugs, titles and descriptions', () => {

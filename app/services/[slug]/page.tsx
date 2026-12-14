@@ -15,6 +15,7 @@ import { getGuide, guidePath } from '@/data/guides';
 import ListingVideo from '@/components/ListingVideo';
 import { videoWork } from '@/data/video-work';
 import { videoTypePath, videoTypes } from '@/data/video-types';
+import { photoTypePath, photoTypes } from '@/data/photo-types';
 import { isoDuration } from '@/data/real-estate-portfolio';
 import { blurProps } from '@/lib/blur';
 
@@ -156,6 +157,18 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             </div>
           </div>
         </section>
+      )}
+      {slug === 'photography' && (
+        <nav className="video-types-nav" aria-labelledby="photo-types-heading">
+          <h2 id="photo-types-heading">Kinds of photography.</h2>
+          <ul>
+            {photoTypes.map((type) => (
+              <li key={type.slug}>
+                <Link href={photoTypePath(type.slug)}><strong>{type.h1}</strong><span>{type.lead}</span></Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       )}
       {slug === 'video-production' && (
         <nav className="video-types-nav" aria-labelledby="video-types-heading">

@@ -26,7 +26,7 @@ const pageText = (type: (typeof videoTypes)[number]) => [
 ].join(' ');
 
 test('video type pages: one each for corporate, commercial and social media video', () => {
-  assert.deepEqual(videoTypes.map((t) => t.slug), ['corporate-video', 'commercial-video', 'social-media-video']);
+  assert.deepEqual(videoTypes.map((t) => t.slug), ['corporate-video', 'commercial-video', 'social-media-video', 'event-video']);
   for (const type of videoTypes) {
     assert.ok(type.seoTitle.length <= 46, `${type.slug} title is ${type.seoTitle.length} characters`);
     assert.match(type.seoTitle, /Nashville/);

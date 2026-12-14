@@ -91,7 +91,7 @@ const organizationSchema = {
           itemOffered: { '@type': 'Service', name: service.name, url: siteUrl + servicePath(service.slug) },
         })),
       },
-      knowsAbout: ['Commercial photography', 'Brand photography', 'Headshot photography', 'Event photography', 'Real estate photography', 'Real estate video', 'Video production', 'Corporate video production', 'Commercial video production', 'Social media video', 'Videography', 'Small business website design', 'Web design', 'Local SEO', 'Fine art photography'],
+      knowsAbout: ['Commercial photography', 'Brand photography', 'Headshot photography', 'Event photography', 'Real estate photography', 'Real estate video', 'Video production', 'Corporate video production', 'Commercial video production', 'Social media video', 'Event video production', 'Videography', 'Small business website design', 'Web design', 'Local SEO', 'Fine art photography'],
       priceRange: '$$',
     },
     {
