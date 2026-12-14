@@ -75,7 +75,7 @@ export const servicePages: ServicePage[] = [
     localCopy: {
       heading: 'A Nashville video production studio, start to finish.',
       paragraphs: [
-        'Morse Media is a small video production studio in Nashville run by filmmaker Bradley Morse. You work directly with the person planning, filming and editing your video, from the first call to the final cut, without layers of account managers in between.',
+        'Morse Media is a small video production studio in Nashville run by videographer and filmmaker Bradley Morse. You work directly with the person planning, filming and editing your video, from the first call to the final cut, without layers of account managers in between.',
         'Projects range from one-minute brand films, commercials and recruiting videos to client testimonials, event recaps and a steady stream of vertical clips for Instagram, TikTok and YouTube Shorts. Every project starts with the message and the audience, then the runtime and the formats, so the shoot is planned around what the video has to do.',
         'Shoots happen across Middle Tennessee: offices and venues downtown and in Midtown, restaurants and shops in East Nashville, practices in Franklin and Cool Springs, and businesses in Murfreesboro, Hendersonville and Mt. Juliet. Footage you already have can be edited too, and every project is delivered in the shapes you need: widescreen for the website, vertical for social and square where it helps.',
       ],

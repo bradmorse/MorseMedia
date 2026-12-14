@@ -7,7 +7,7 @@ import { getVideoType, videoTypePath, videoTypes } from '@/data/video-types';
 import { breadcrumbs, jsonLd, pageMetadata, siteUrl, startingPrice } from '@/lib/seo';
 import { dotList } from '@/lib/text';
 
-// Update 9.13: one page per kind of video (corporate, commercial, social media), under the video production page.
+// Update 9.13: one page per kind of video (corporate, commercial, social media; event video since Update 9.15), under the video production page.
 export const dynamicParams = false;
 
 export function generateStaticParams() {

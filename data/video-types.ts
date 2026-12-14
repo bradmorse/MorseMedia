@@ -5,7 +5,7 @@
 // are not real.
 
 export type VideoType = {
-  slug: 'corporate-video' | 'commercial-video' | 'social-media-video';
+  slug: 'corporate-video' | 'commercial-video' | 'social-media-video' | 'event-video';
   /** Short name used in links and breadcrumbs. */
   name: string;
   /** <title> before " | Morse Media": keep it under ~46 characters. */
@@ -150,6 +150,49 @@ export const videoTypes: VideoType[] = [
     ],
     guides: ['short-form-video-for-local-business', 'video-production-cost-nashville'],
     inquiry: 'Monthly photo & video content',
+  },
+  // Update 9.15: "event video production services in nashville" had 23 impressions at position ~69 on the general page.
+  {
+    slug: 'event-video',
+    name: 'Event video',
+    seoTitle: 'Event Video Production in Nashville',
+    seoDescription: 'Event video production in Nashville: highlight films, keynote recordings and social clips for conferences, launches and galas. Highlight films from $1,200.',
+    h1: 'Event video production in Nashville',
+    lead: 'Highlight films, session recordings and same-week social clips for conferences, corporate events, launches and galas across Middle Tennessee.',
+    intro: [
+      'An event lasts a few hours, but the video of it keeps working for a year: on the event page, in sponsor reports, in the email that sells next year’s tickets and in the clips your team shares the following week. Coverage is planned around those uses, not just around the clock.',
+      'Bradley Morse plans the shoot with you, films it and edits it, so the moments you named in planning are the ones that make the final cut. When photos are needed too, both can be booked from the same studio with one planning call.',
+    ],
+    uses: {
+      heading: 'What event video covers.',
+      items: [
+        { title: 'Highlight films', text: 'One to two minutes that capture the feel of the day, cut to music for the website, sponsors and next year’s promotion.' },
+        { title: 'Keynotes and sessions', text: 'Talks and panels recorded with clean audio, for attendees who missed them or for a members-only library.' },
+        { title: 'Same-week social clips', text: 'Vertical cuts for Reels, TikTok and LinkedIn, ready while attendees are still posting about the event.' },
+        { title: 'Guest and speaker interviews', text: 'Short, quiet-corner interviews in which guests say in a sentence why they came. They make highlight films far stronger.' },
+        { title: 'Sponsor and partner pieces', text: 'Short clips featuring each sponsor’s booth, signage or remarks, for the recap report you owe them.' },
+        { title: 'Launches and celebrations', text: 'Product launches, openings, galas, award nights and company parties, filmed discreetly so guests forget the camera.' },
+      ],
+    },
+    approach: {
+      heading: 'From run of show to finished film.',
+      paragraphs: [
+        'Planning starts with the run of show and the moments that cannot be missed: the opening, a keynote, an award, a reveal or a toast. From there comes a shot plan, a list of people who matter most on camera, any branding that has to appear and a request to the venue’s AV team for a soundboard feed if speeches belong in the edit.',
+        'On the day, filming follows the program with a small footprint, from load-in and the empty room to the busiest moments and the last guests leaving. Nashville venues vary widely, from hotel ballrooms and conference centers to rooftops, distilleries, barns outside town and music rooms under colored stage light, and each is planned for in advance.',
+        'Editing includes licensed music, color grading and audio cleanup. The highlight film is delivered within seven business days with a vertical cut for social media, and longer session recordings are delivered on the schedule set out in the quote.',
+      ],
+    },
+    deliverables: ['Shot plan built from your run of show', 'Up to three hours of filming, with longer events quoted', 'A 60–120 second highlight film', 'Vertical cut for Reels, TikTok and Shorts', 'Licensed music, color grading and audio cleanup'],
+    packages: ['Event Highlight Film', 'Short-Form Video', 'Commercial & Brand Film'],
+    faqs: [
+      { question: 'How much does event video production cost in Nashville?', answer: 'Event highlight films start at $1,200 for up to three hours of filming, a 60–120 second film and a vertical cut for social media. A planned promo or recap with interviews and more filming starts at $1,800, and full-day conferences, extra camera operators or session recordings are quoted in writing.' },
+      { question: 'How long should an event highlight video be?', answer: 'Most highlight films work best at 60–120 seconds, with a separate 15–45 second vertical cut for social media. Full recordings of talks are a separate deliverable when you need them.' },
+      { question: 'How soon is the event video ready?', answer: 'Highlight films are delivered within seven business days, so you can share them while people still remember the event. Longer recordings follow the schedule in the quote.' },
+      { question: 'Can you record our keynote speakers with good audio?', answer: 'Yes. The best audio comes from the venue’s soundboard, so a feed is arranged with the AV team before the event, with a backup recorder on the camera.' },
+      { question: 'Can you photograph the event as well?', answer: 'Yes. Event photography starts at $600 for up to two hours, with a few selects within 24 hours. With both booked from one studio, the photographer and the camera stay out of each other’s shots and the gallery matches the film.' },
+    ],
+    guides: ['event-videography-nashville', 'event-photography-nashville', 'video-production-cost-nashville'],
+    inquiry: 'Event coverage',
   },
 ];
 

@@ -1,3 +1,17 @@
+# Morse Media — Update 9.15 (December 14, 2026)
+
+Version 9.15.0. Pages aimed at the photo and event searches the site already shows up for, and stronger internal links to them.
+
+- **Why:** Search Console (last 3 months, Dec 14) showed "brand photographer nashville" (19 impressions, position ~68), "nashville branding photographer", "nashville corporate event photographer" and "event video production services in nashville" (23 impressions, position ~69) all landing on the general photography or video pages.
+- **Three photography pages at `/services/photography/<slug>`:** brand-photography ("Brand Photographer in Nashville, TN"), headshots ("Headshots & Team Photos in Nashville") and event-photography ("Event Photographer in Nashville, TN"). Each has its own uses, process, deliverables, packages, FAQs, guides and Service, FAQPage and breadcrumb schema. Content is in `data/photo-types.ts`; the route is `app/services/photography/[type]/page.tsx` and reuses the video type page layout.
+- **Event video page:** `/services/video-production/event-video` ("Event Video Production in Nashville"), added to `data/video-types.ts`, so the video page's "Kinds of video" and /services list it automatically.
+- **Links:** /services/photography has a "Kinds of photography" section; /services lists the three pages under the photography card; the headshot, event photography, brand photography cost and event videography guides now send their main button to the matching page. Sitemap: 45 URLs.
+- **Small fixes:** the /guides title is shorter (it was cut off in search results); the video page names Bradley Morse as a videographer; `knowsAbout` adds event video production.
+- Prices all come from `data/proof.ts`. No clients, results or quotes were added.
+- `tests/update-9-15.test.ts` (also checks that no sentence repeats across the seven photo and video type pages); `tests/update-9-13.test.ts` and `tests/update-9-9.test.ts` updated.
+
+---
+
 # Morse Media — Update 9.14 (December 14, 2026)
 
 Version 9.14.0. A Small Business Websites service, so website prospects who reply land on a real page with prices and samples.

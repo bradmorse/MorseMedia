@@ -771,8 +771,8 @@ export const guides: Guide[] = [
     cta: {
       heading: 'Headshots for you or your team',
       text: 'Portable studio or natural light, at your office or on location anywhere in the Nashville area.',
-      href: '/services/photography',
-      label: 'See photography services',
+      href: '/services/photography/headshots',
+      label: 'See headshot sessions',
       secondary: { href: '/contact?service=Headshots%20%26%20team%20portraits', label: 'Book headshots' },
     },
     related: ['nashville-photo-spots', 'short-form-video-for-local-business'],
@@ -959,8 +959,8 @@ export const guides: Guide[] = [
     cta: {
       heading: 'Film your next event',
       text: 'Highlight films and vertical cuts for conferences, launches, parties and community events across Middle Tennessee.',
-      href: '/services/video-production',
-      label: 'See video production',
+      href: '/services/video-production/event-video',
+      label: 'See event video production',
       secondary: { href: '/contact?service=Event%20coverage', label: 'Ask about your date' },
     },
     related: ['event-photography-nashville', 'video-production-cost-nashville', 'short-form-video-for-local-business'],
@@ -1048,8 +1048,8 @@ export const guides: Guide[] = [
     cta: {
       heading: 'Coverage for your next event',
       text: 'Conferences, launches, galas and community events across Nashville and Middle Tennessee.',
-      href: '/services/photography',
-      label: 'See photography services',
+      href: '/services/photography/event-photography',
+      label: 'See event photography',
       secondary: { href: '/contact?service=Event%20coverage', label: 'Ask about your date' },
     },
     related: ['event-videography-nashville', 'headshot-session-guide', 'nashville-photo-spots'],
@@ -1129,8 +1129,8 @@ export const guides: Guide[] = [
     cta: {
       heading: 'Plan a brand session',
       text: 'A planned shoot for your website, social channels and print, on location anywhere in the Nashville area.',
-      href: '/services/photography',
-      label: 'See photography services',
+      href: '/services/photography/brand-photography',
+      label: 'See brand photography',
       secondary: { href: '/contact?service=Photography', label: 'Get a quote' },
     },
     related: ['headshot-session-guide', 'short-form-video-for-local-business', 'nashville-photo-spots'],
@@ -1139,7 +1139,7 @@ export const guides: Guide[] = [
 
 export const guidesIndex = {
   path: '/guides',
-  title: 'Photo & Video Guides for Nashville Businesses and Agents',
+  title: 'Photo & Video Guides for Nashville Businesses',
   description: 'Practical guides from Morse Media: real estate photography costs, listing video, twilight photos, video production pricing, event coverage, brand photography, headshots and the best photo spots in Nashville.',
 };
 

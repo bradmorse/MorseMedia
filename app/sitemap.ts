@@ -11,6 +11,7 @@ import { nashvillePhotos } from '@/data/nashville';
 import { guides } from '@/data/guides';
 import { realEstateTowns } from '@/data/real-estate-towns';
 import { videoTypes, videoTypePath } from '@/data/video-types';
+import { photoTypes, photoTypePath } from '@/data/photo-types';
 import { videoWork } from '@/data/video-work';
 
 const siteUrl = 'https://www.morsemedia.co';
@@ -20,6 +21,9 @@ const update913 = new Date('2026-12-11T12:00:00Z');
 // Update 9.14: the new websites page, plus pages that now link to it or list its packages.
 const update914 = new Date('2026-12-14T12:00:00Z');
 const changedInUpdate914 = new Set(['', '/', '/services', '/services/websites']);
+// Update 9.15: kinds of photography and event video, plus the pages that now link to them.
+const update915 = new Date('2026-12-14T21:00:00Z');
+const changedInUpdate915 = new Set(['/services', '/services/photography', '/services/video-production']);
 const changedInUpdate913 = new Set(['', '/services', '/services/photography', '/services/video-production']);
 
 /** True for URLs that belong to the paused print shop (see data/features.ts). */
@@ -57,10 +61,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const entries: MetadataRoute.Sitemap = [
-    ...staticPages.map((page) => ({ url: `${siteUrl}${page.path || '/'}`, lastModified: changedInUpdate914.has(page.path) ? update914 : changedInUpdate913.has(page.path) ? update913 : lastModified, changeFrequency: page.changeFrequency, priority: page.priority, ...(page.path === '/portfolio/real-estate' ? { images: listings.flatMap((listing) => listing.photos.map((photo) => siteUrl + photo.src)), videos: listingVideos } : {}), ...(page.path === '' || page.path === '/' || page.path === '/portfolio' ? { images: nashvillePhotos.map((photo) => siteUrl + photo.image) } : {}) })),
+    ...staticPages.map((page) => ({ url: `${siteUrl}${page.path || '/'}`, lastModified: changedInUpdate915.has(page.path) ? update915 : changedInUpdate914.has(page.path) ? update914 : changedInUpdate913.has(page.path) ? update913 : lastModified, changeFrequency: page.changeFrequency, priority: page.priority, ...(page.path === '/portfolio/real-estate' ? { images: listings.flatMap((listing) => listing.photos.map((photo) => siteUrl + photo.src)), videos: listingVideos } : {}), ...(page.path === '' || page.path === '/' || page.path === '/portfolio' ? { images: nashvillePhotos.map((photo) => siteUrl + photo.image) } : {}) })),
     ...servicePages.filter((s) => s.slug !== 'real-estate').map((s) => ({
       url: `${siteUrl}/services/${s.slug}`,
-      lastModified: changedInUpdate914.has(`/services/${s.slug}`) ? update914 : changedInUpdate913.has(`/services/${s.slug}`) ? update913 : lastModified,
+      lastModified: changedInUpdate915.has(`/services/${s.slug}`) ? update915 : changedInUpdate914.has(`/services/${s.slug}`) ? update914 : changedInUpdate913.has(`/services/${s.slug}`) ? update913 : lastModified,
       changeFrequency: 'monthly' as const,
       priority: 0.85,
       // The video page shows real video work (Update 9.13), listed here for video search.
@@ -74,7 +78,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
         publication_date: work.video.uploadDate,
       })) } : {}),
     })),
-    ...videoTypes.map((type) => ({ url: siteUrl + videoTypePath(type.slug), lastModified: update913, changeFrequency: 'monthly' as const, priority: 0.8 })),
+    ...videoTypes.map((type) => ({ url: siteUrl + videoTypePath(type.slug), lastModified: type.slug === 'event-video' ? update915 : update913, changeFrequency: 'monthly' as const, priority: 0.8 })),
+    ...photoTypes.map((type) => ({ url: siteUrl + photoTypePath(type.slug), lastModified: update915, changeFrequency: 'monthly' as const, priority: 0.8 })),
     ...areas.map((area) => ({ url: `${siteUrl}/areas/${area.slug}`, lastModified, changeFrequency: 'monthly' as const, priority: 0.7 })),
     ...realEstateTowns.map((town) => ({ url: `${siteUrl}/real-estate/${town.slug}`, lastModified: new Date('2026-12-08T12:00:00Z'), changeFrequency: 'monthly' as const, priority: 0.8 })),
     { url: `${siteUrl}/guides`, lastModified, changeFrequency: 'monthly' as const, priority: 0.6 },

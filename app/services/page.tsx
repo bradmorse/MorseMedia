@@ -5,6 +5,7 @@ import { servicePackages, showreel, testimonials } from '@/data/proof';
 import { business, areaServedSchema } from '@/data/business';
 import VideoEmbed from '@/components/VideoEmbed';
 import { videoTypePath, videoTypes } from '@/data/video-types';
+import { photoTypePath, photoTypes } from '@/data/photo-types';
 import { ArrowRight, CalendarDays, Camera, Check, Clapperboard, Home, Layers, MonitorSmartphone } from 'lucide-react';
 import { breadcrumbs, jsonLd, pageMetadata, siteUrl } from '@/lib/seo';
 import styles from './services.module.css';
@@ -34,6 +35,7 @@ const services = [
       'From headshots and team portraits to product, location and event coverage, every shoot is planned around where the images will live and what they need to accomplish.',
     deliverables: ['Brand and lifestyle photography', 'Headshots and team portraits', 'Product, menu and interior photography', 'Event and conference coverage', 'Web, social and print-ready exports'],
     bestFor: 'Websites, social media, advertising, recruiting, press and events.',
+    more: photoTypes.map((type) => ({ href: photoTypePath(type.slug), label: type.name })),
   },
   {
     id: 'video-production',
