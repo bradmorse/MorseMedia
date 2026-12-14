@@ -1,10 +1,10 @@
-// The four photo and video services. Each entry becomes a page at /services/<slug>
+// The four photo and video services, plus small-business websites (Update 9.14). Each entry becomes a page at /services/<slug>
 // (real estate uses its own landing page at /real-estate).
 // `type` must match one of the project types in data/inquiries.ts so the contact form pre-selects it.
 // `seoTitle` stays under ~46 characters (" | Morse Media" is added) and `seoDescription` under ~155.
 
 export type ServicePage = {
-  slug: 'photography' | 'video-production' | 'real-estate' | 'monthly-content';
+  slug: 'photography' | 'video-production' | 'real-estate' | 'monthly-content' | 'websites';
   name: string;
   type: string;
   intro: string;
@@ -121,6 +121,36 @@ export const servicePages: ServicePage[] = [
       ],
     },
     guides: ['short-form-video-for-local-business', 'video-production-cost-nashville'],
+  },
+  {
+    slug: 'websites',
+    name: 'Small Business Websites',
+    type: 'Website',
+    intro: 'Fast, mobile-friendly websites for small businesses, with real photos and the local search basics done right.',
+    copy: 'A website should answer the questions customers ask before they call: what you do, what it costs, when you are open and where to find you. Morse Media plans, writes, photographs and builds the site, so the words, the pictures and the layout all come from one person and are finished together.',
+    deliverables: ['One-page and multi-page business websites', 'Mobile-friendly layouts with tap-to-call and maps', 'Services, menu, product and price pages', 'Contact, quote and appointment request forms', 'Local search basics: titles, descriptions and business details', 'Photography of your space, team and work'],
+    steps: ['Talk through what customers need to find and what you want them to do.', 'See a homepage idea first, then agree the pages, copy and photos.', 'Build, review together and launch on your own domain.'],
+    faq: 'Send your business name, your current site or Facebook page if you have one, and what you want the site to do: more calls, more bookings, fewer repeat questions. A free homepage idea comes back before any commitment.',
+    seoTitle: 'Small Business Website Design in Nashville',
+    seoDescription: 'Small business websites from a Nashville photographer: mobile-friendly, real photos, tap-to-call and local search basics. Starter sites from $950.',
+    h1: 'Small business websites, built in Nashville',
+    faqs: [
+      { question: 'How much does a small business website cost?', answer: 'A one-page starter site starts at $950. A business website with up to six pages starts at $1,800, and a website with a half-day photo shoot included starts at $2,600. Every quote is confirmed in writing before work begins.' },
+      { question: 'Can I see a design before I commit?', answer: 'Yes. Most projects start with a free homepage idea built around your business, so you can see the direction before agreeing to anything.' },
+      { question: 'Do you take the photos too?', answer: 'Yes. Photography is what Morse Media does every day. The Website + Photos package includes a half-day shoot, and the photos are yours to use on social media and in print as well.' },
+      { question: 'How long does it take?', answer: 'A starter site is usually live in about two weeks. Larger sites take three to five weeks, depending on how many pages there are and how quickly content and feedback come together.' },
+      { question: 'Who owns the website and the domain?', answer: 'You do. The domain and hosting accounts are set up in your name, and you pay the provider directly. A Website Care Plan from $75 a month covers updates and small changes if you would rather not touch it yourself.' },
+      { question: 'Do you work with businesses outside Nashville?', answer: 'Yes. Websites can be planned and built remotely for businesses anywhere. Photo shoots are easiest across Middle Tennessee and southern Kentucky, and travel farther out is quoted up front.' },
+    ],
+    localCopy: {
+      heading: 'Websites for small businesses that are better in person than online.',
+      paragraphs: [
+        'Plenty of good local businesses still send customers to a Facebook page, a free template with a banner across the top, or a domain that stopped loading years ago. Shops, repair businesses, antique malls, restaurants and trades often have hundreds of great reviews, but when someone searches for them, there is no real website to visit.',
+        'Morse Media builds simple, fast websites for exactly those businesses. Each site is planned around the questions customers ask most, written in plain language, and filled with real photos of the place and the work instead of stock images. Every page is built to load quickly on a phone, with the phone number one tap away.',
+        'The basics that help people find you are included: clear page titles and descriptions, your name, address and phone number on every page, and a link-up with your Google Business Profile. You talk directly with the person designing, writing and building your site from the first call to launch.',
+      ],
+    },
+    guides: ['brand-photography-cost-nashville'],
   },
 ];
 

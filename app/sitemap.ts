@@ -1,5 +1,6 @@
 import { recentWork } from '@/data/recent-work';
 import { servicePages } from '@/data/services';
+import { websiteConceptPhone, websiteConcepts } from '@/data/website-concepts';
 import { areas } from '@/data/areas';
 import { caseStudies } from '@/data/case-studies';
 import { listings } from '@/data/real-estate-portfolio';
@@ -16,6 +17,9 @@ const siteUrl = 'https://www.morsemedia.co';
 const lastModified = new Date('2026-10-29');
 /** Pages whose content changed in Update 9.13 (December 11, 2026). */
 const update913 = new Date('2026-12-11T12:00:00Z');
+// Update 9.14: the new websites page, plus pages that now link to it or list its packages.
+const update914 = new Date('2026-12-14T12:00:00Z');
+const changedInUpdate914 = new Set(['', '/', '/services', '/services/websites']);
 const changedInUpdate913 = new Set(['', '/services', '/services/photography', '/services/video-production']);
 
 /** True for URLs that belong to the paused print shop (see data/features.ts). */
@@ -53,13 +57,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const entries: MetadataRoute.Sitemap = [
-    ...staticPages.map((page) => ({ url: `${siteUrl}${page.path || '/'}`, lastModified: changedInUpdate913.has(page.path) ? update913 : lastModified, changeFrequency: page.changeFrequency, priority: page.priority, ...(page.path === '/portfolio/real-estate' ? { images: listings.flatMap((listing) => listing.photos.map((photo) => siteUrl + photo.src)), videos: listingVideos } : {}), ...(page.path === '' || page.path === '/' || page.path === '/portfolio' ? { images: nashvillePhotos.map((photo) => siteUrl + photo.image) } : {}) })),
+    ...staticPages.map((page) => ({ url: `${siteUrl}${page.path || '/'}`, lastModified: changedInUpdate914.has(page.path) ? update914 : changedInUpdate913.has(page.path) ? update913 : lastModified, changeFrequency: page.changeFrequency, priority: page.priority, ...(page.path === '/portfolio/real-estate' ? { images: listings.flatMap((listing) => listing.photos.map((photo) => siteUrl + photo.src)), videos: listingVideos } : {}), ...(page.path === '' || page.path === '/' || page.path === '/portfolio' ? { images: nashvillePhotos.map((photo) => siteUrl + photo.image) } : {}) })),
     ...servicePages.filter((s) => s.slug !== 'real-estate').map((s) => ({
       url: `${siteUrl}/services/${s.slug}`,
-      lastModified: changedInUpdate913.has(`/services/${s.slug}`) ? update913 : lastModified,
+      lastModified: changedInUpdate914.has(`/services/${s.slug}`) ? update914 : changedInUpdate913.has(`/services/${s.slug}`) ? update913 : lastModified,
       changeFrequency: 'monthly' as const,
       priority: 0.85,
       // The video page shows real video work (Update 9.13), listed here for video search.
+      ...(s.slug === 'websites' ? { images: [...websiteConcepts.map((concept) => siteUrl + concept.src), siteUrl + websiteConceptPhone.src] } : {}),
       ...(s.slug === 'video-production' ? { videos: videoWork.map((work) => ({
         title: work.title,
         thumbnail_loc: siteUrl + work.video.poster,

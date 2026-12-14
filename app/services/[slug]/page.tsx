@@ -1,7 +1,9 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { servicePages, servicePath } from '@/data/services';
-import { servicePackages, showreel } from '@/data/proof';
+import Image from 'next/image';
+import { servicePackages, showreel, websiteCarePlan } from '@/data/proof';
+import { websiteConceptPhone, websiteConcepts } from '@/data/website-concepts';
 import { areaServedSchema, business } from '@/data/business';
 import { areas } from '@/data/areas';
 import VideoEmbed from '@/components/VideoEmbed';
@@ -50,7 +52,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       '@context': 'https://schema.org',
       '@type': 'Service',
       name: s.name,
-      serviceType: s.type,
+      serviceType: slug === 'websites' ? 'Small business website design' : s.type,
       description: `${s.intro} ${s.copy}`,
       url: `${siteUrl}/services/${slug}`,
       provider: { '@id': `${siteUrl}/#business` },
@@ -115,6 +117,44 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               <Link className="text-link" href={`/contact?service=${encodeURIComponent(p.inquiry)}`}>Ask about this package ↗</Link>
             </div>
           ))}
+        </section>
+      )}
+      {slug === 'websites' && (
+        <section className="website-care" aria-labelledby="website-care-heading">
+          <div>
+            <p className="eyebrow">After launch</p>
+            <h2 id="website-care-heading">{websiteCarePlan.name}</h2>
+            <strong>{websiteCarePlan.startingAt}</strong>
+            <p>{websiteCarePlan.description} Domain and hosting stay in your name either way.</p>
+          </div>
+          <ul>{websiteCarePlan.includes.map((item) => <li key={item}>{item}</li>)}</ul>
+        </section>
+      )}
+      {slug === 'websites' && (
+        <section className="website-concepts" aria-labelledby="website-concepts-heading">
+          <p className="eyebrow">Concept designs</p>
+          <h2 id="website-concepts-heading">See a homepage idea before you decide.</h2>
+          <p className="website-concepts__intro">These homepages are for made-up businesses. They show the kind of free homepage idea Morse Media puts together for a real business before the first call. The shaded boxes are where photos of your own place and work go.</p>
+          <div className="website-concepts__grid">
+            {websiteConcepts.map((concept) => (
+              <figure className="website-concepts__item" key={concept.src}>
+                <span className="website-concepts__frame">
+                  <Image src={concept.src} alt={concept.alt} width={concept.width} height={concept.height} sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 380px" {...blurProps(concept.src)} />
+                </span>
+                <figcaption><small>{concept.kind} · concept</small><strong>{concept.name}</strong><span>{concept.notes}</span></figcaption>
+              </figure>
+            ))}
+          </div>
+          <div className="website-concepts__phone">
+            <span className="website-concepts__phone-frame">
+              <Image src={websiteConceptPhone.src} alt={websiteConceptPhone.alt} width={websiteConceptPhone.width} height={websiteConceptPhone.height} sizes="240px" {...blurProps(websiteConceptPhone.src)} />
+            </span>
+            <div>
+              <h3>Built for the phone first.</h3>
+              <p>Most people find a local business on their phone, so every layout is checked at phone size: the phone number and address at the top, buttons big enough to tap, and pages that load quickly on a cell signal.</p>
+              <p>This website, morsemedia.co, is designed, written, photographed and built by Morse Media, too.</p>
+            </div>
+          </div>
         </section>
       )}
       {slug === 'video-production' && (
@@ -183,7 +223,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <section className="editorial-note">
         <h2>Before we start.</h2>
         <p>{s.faq}</p>
-        <Link className="text-link" href={slug === 'real-estate' ? '/contact?service=Real%20estate%20photo%20%26%20video' : '/portfolio'}>{slug === 'real-estate' ? 'Ask about availability' : 'Explore selected client work'} ↗</Link>
+        {slug === 'websites'
+          ? <Link className="text-link" href={contactHref}>Ask for a free homepage idea ↗</Link>
+          : <Link className="text-link" href={slug === 'real-estate' ? '/contact?service=Real%20estate%20photo%20%26%20video' : '/portfolio'}>{slug === 'real-estate' ? 'Ask about availability' : 'Explore selected client work'} ↗</Link>}
       </section>
       <nav className="service-links" aria-label="Other creative services">
         {servicePages.filter((p) => p.slug !== slug).map((p) => <Link key={p.slug} href={servicePath(p.slug)}>{p.name} ↗</Link>)}

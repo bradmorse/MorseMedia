@@ -12,7 +12,7 @@ export type ServicePackage = {
   startingAt?: string; // e.g. "From $950". Leave out to show "Custom quote".
   description: string;
   includes: string[];
-  service: 'photography' | 'video-production' | 'real-estate' | 'monthly-content'; // slug of the matching service page
+  service: 'photography' | 'video-production' | 'real-estate' | 'monthly-content' | 'websites'; // slug of the matching service page
   inquiry: string; // project type pre-selected on the contact form
 };
 
@@ -26,7 +26,7 @@ export const testimonials: Testimonial[] = [
  */
 export const showreel = { url: '', title: 'Morse Media — photo and video reel' };
 
-// Nine starting points, shown three per row on /services: photography, video, then property and monthly work.
+// Twelve starting points, shown three per row on /services: photography, video, property and monthly work, then websites.
 export const servicePackages: ServicePackage[] = [
   {
     kicker: 'Photography',
@@ -109,7 +109,42 @@ export const servicePackages: ServicePackage[] = [
     service: 'monthly-content',
     inquiry: 'Monthly photo & video content',
   },
+  {
+    kicker: 'Websites',
+    name: 'Starter Website',
+    startingAt: 'From $950',
+    description: 'A polished one-page site for a business that needs the basics done right and found on Google.',
+    includes: ['One scrolling page, up to six sections', 'Mobile-friendly, with tap-to-call and a map', 'Hours, services and contact details', 'Google Business Profile link-up', 'Domain and hosting set up in your name'],
+    service: 'websites',
+    inquiry: 'Website',
+  },
+  {
+    kicker: 'Websites',
+    name: 'Business Website',
+    startingAt: 'From $1,800',
+    description: 'Up to six pages for services, menus, products or prices, with a form that sends real inquiries.',
+    includes: ['Up to six pages', 'Contact, quote or appointment request form', 'Page titles, descriptions and business details for search', 'Search Console and analytics set up', 'Two rounds of revisions'],
+    service: 'websites',
+    inquiry: 'Website',
+  },
+  {
+    kicker: 'Websites',
+    name: 'Website + Photos',
+    startingAt: 'From $2,600',
+    description: 'The business website plus a half-day photo shoot, so every page shows your real place, people and work.',
+    includes: ['Everything in the Business Website', 'Half-day photo shoot on location', '25 edited photos placed across the site', 'Photos licensed for social and print too', 'One visit plans the shoot and the pages together'],
+    service: 'websites',
+    inquiry: 'Website',
+  },
 ];
+
+/** Update 9.14: optional monthly upkeep for a website, shown on the websites page (not a package card). */
+export const websiteCarePlan = {
+  name: 'Website Care Plan',
+  startingAt: 'From $75 / month',
+  description: 'For owners who would rather not touch the site themselves.',
+  includes: ['Small text, photo, price and hours changes', 'A monthly check of forms, links and speed', 'Software and security updates', 'Help when something breaks'],
+};
 
 /** The lowest published starting price for a service, e.g. "From $450", for cards and summaries. */
 export function lowestStartingAt(service: string) {

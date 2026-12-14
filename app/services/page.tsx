@@ -5,7 +5,7 @@ import { servicePackages, showreel, testimonials } from '@/data/proof';
 import { business, areaServedSchema } from '@/data/business';
 import VideoEmbed from '@/components/VideoEmbed';
 import { videoTypePath, videoTypes } from '@/data/video-types';
-import { ArrowRight, CalendarDays, Camera, Check, Clapperboard, Home, Layers } from 'lucide-react';
+import { ArrowRight, CalendarDays, Camera, Check, Clapperboard, Home, Layers, MonitorSmartphone } from 'lucide-react';
 import { breadcrumbs, jsonLd, pageMetadata, siteUrl } from '@/lib/seo';
 import styles from './services.module.css';
 import { dotList } from '@/lib/text';
@@ -19,7 +19,7 @@ const heroPhoto = listings.find((l) => l.slug === 'barn-home')?.photos.find((p) 
 
 export const metadata = pageMetadata(
   'Photography & Video Services in Nashville',
-  'Nashville photo and video packages with starting prices: brand shoots, headshots, events, real estate listings, brand films and monthly content.',
+  'Nashville photo, video and website packages with starting prices: brand shoots, headshots, events, real estate, brand films, monthly content and websites.',
   '/services',
 );
 
@@ -69,6 +69,17 @@ const services = [
     deliverables: ['A monthly shoot planned around your calendar', 'Edited photos sized for every platform', 'Short-form vertical videos', 'Seasonal and promotional content', 'A shared library organized by month'],
     bestFor: 'Restaurants, retailers, salons, gyms and local businesses that post often.',
   },
+  {
+    id: 'websites',
+    number: '05',
+    icon: MonitorSmartphone,
+    title: 'Websites',
+    lead: 'Simple, fast websites with real photos, for businesses that are better in person than online.',
+    description:
+      'Planned, written, photographed and built by one person: a mobile-friendly site that answers what customers ask before they call, with the local search basics done right. Every project can start with a free homepage idea.',
+    deliverables: ['One-page and multi-page business websites', 'Tap-to-call, maps, hours and forms', 'Services, menu and price pages', 'Local search basics and Google Business Profile link-up', 'Photography of your space, team and work'],
+    bestFor: 'Shops, trades, repair businesses, antique malls and restaurants with no site or an outdated one.',
+  },
 ];
 
 const bookingUrl = process.env.NEXT_PUBLIC_BOOKING_URL?.trim();
@@ -96,10 +107,10 @@ const serviceSchema = {
   url: `${siteUrl}/services`,
   areaServed: areaServedSchema(),
   email: business.email,
-  description: `Photography and video production services for businesses, brands and real estate agents in ${business.city} and ${business.region}.`,
+  description: `Photography, video production and small-business websites for businesses, brands and real estate agents in ${business.city} and ${business.region}.`,
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'Photography & Video Services',
+    name: 'Photography, Video & Website Services',
     itemListElement: services.map((service) => ({
       '@type': 'Offer',
       itemOffered: { '@type': 'Service', name: service.title, description: service.description, url: siteUrl + servicePath(service.id) },
@@ -125,7 +136,7 @@ export default function ServicesPage() {
           <p className={styles.eyebrow}>{dotList(['Photography & video services', business.baseShort])}</p>
           <h1>Nashville photography and video, under one roof.</h1>
           <div className={styles.heroBottom}>
-            <p>Morse Media creates brand photography, headshots, event coverage, real estate listings and cinematic video that help {business.city} businesses look as good as the work they do.</p>
+            <p>Morse Media creates brand photography, headshots, event coverage, real estate listings, cinematic video and websites that help {business.city} businesses look as good as the work they do.</p>
             <div className={styles.heroActions}>
               <Link className={styles.primaryButton} href="/contact?service=Photo%20%2B%20video%20project">Start a project <ArrowRight /></Link>
               <Link className={styles.secondaryButton} href="/portfolio">View portfolio <ArrowRight /></Link>
@@ -259,7 +270,7 @@ export default function ServicesPage() {
                 </article>
               ))}
             </div>
-            <p className={styles.packageNote}>Prices cover shoots in the greater {business.city} area. Longer travel, licensing beyond standard business use, rush delivery and additional shooting time are quoted separately. Photo and video booked together are scoped as one project.</p>
+            <p className={styles.packageNote}>Prices cover shoots in the greater {business.city} area; websites can be built for businesses anywhere. Longer travel, licensing beyond standard business use, rush delivery and additional shooting time are quoted separately. Photo and video booked together are scoped as one project.</p>
           </div>
         </section>
       )}

@@ -86,7 +86,7 @@ export function Header({ storeOpen = false }: { storeOpen?: boolean }) {
       .map((collection) => ({ label: collection.name, meta: 'Photography collection', href: `/collections/${collection.slug}`, image: collection.image }));
     const serviceResults = servicePages
       .filter((service) => matches(service.name, service.type, service.intro, service.deliverables.join(' ')))
-      .map((service) => ({ label: service.name, meta: 'Photo & video service', href: servicePath(service.slug) }));
+      .map((service) => ({ label: service.name, meta: service.slug === 'websites' ? 'Website service' : 'Photo & video service', href: servicePath(service.slug) }));
     const areaResults = areas
       .filter((area) => matches(area.name, area.towns.join(' ')))
       .map((area) => ({ label: area.name, meta: 'Area served', href: `/areas/${area.slug}`, image: area.image }));
@@ -199,7 +199,7 @@ export function Footer() {
     <footer className="site-footer">
       <div className="site-footer__brand">
         <Image src="/images/morse-media-logo-inline.png" alt="Morse Media" width={227} height={61} />
-        <p>Photography and cinematic video for Nashville businesses, agents and brands{PRINT_SHOP_ENABLED ? ' — plus original fine-art prints' : ''}.</p>
+        <p>Photography, cinematic video and websites for Nashville businesses, agents and brands{PRINT_SHOP_ENABLED ? ' — plus original fine-art prints' : ''}.</p>
         <span className="site-footer__location">{dotList([business.base, 'Available for travel'])}</span>
         <nav className="site-footer__areas" aria-label="Areas served">
           {areas.map((area) => <Link key={area.slug} href={`/areas/${area.slug}`}>{area.name}</Link>)}
