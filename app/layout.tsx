@@ -85,13 +85,13 @@ const organizationSchema = {
       contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', email: business.email, telephone: business.phone, areaServed: 'US', availableLanguage: 'English' },
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
-        name: 'Photography & video services',
+        name: 'Photography, video & website services',
         itemListElement: servicePages.map((service) => ({
           '@type': 'Offer',
           itemOffered: { '@type': 'Service', name: service.name, url: siteUrl + servicePath(service.slug) },
         })),
       },
-      knowsAbout: ['Commercial photography', 'Brand photography', 'Headshot photography', 'Event photography', 'Real estate photography', 'Real estate video', 'Video production', 'Corporate video production', 'Commercial video production', 'Social media video', 'Videography', 'Fine art photography'],
+      knowsAbout: ['Commercial photography', 'Brand photography', 'Headshot photography', 'Event photography', 'Real estate photography', 'Real estate video', 'Video production', 'Corporate video production', 'Commercial video production', 'Social media video', 'Videography', 'Small business website design', 'Web design', 'Local SEO', 'Fine art photography'],
       priceRange: '$$',
     },
     {

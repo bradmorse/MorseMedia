@@ -1,3 +1,20 @@
+# Morse Media — Update 9.14 (December 14, 2026)
+
+Version 9.14.0. A Small Business Websites service, so website prospects who reply land on a real page with prices and samples.
+
+- **New page, /services/websites** ("Small Business Website Design in Nashville"): what's included, the process, packages, FAQs, local copy, and Service, FAQPage and breadcrumb schema. Content is in `data/services.ts`.
+- **Packages** (`data/proof.ts`, shown on the page and in the /services grid, now 12 cards):
+  - Starter Website from $950 (one page).
+  - Business Website from $1,800 (up to six pages, a form, search setup).
+  - Website + Photos from $2,600 (adds a half-day shoot and 25 edited photos).
+  - Website Care Plan from $75 / month (`websiteCarePlan`), shown under the packages. Domain and hosting stay in the client's name.
+- **Concept designs:** three homepage concepts for made-up businesses (auto repair, shoe repair, antique market) and a phone view, labeled as concepts, in `data/website-concepts.ts` and `public/images/websites/`. They are listed in the image sitemap. The page also notes that morsemedia.co itself is Morse Media's work.
+- **Contact form:** new "Website" project type; every websites link pre-selects it.
+- **Links:** a Websites card (05) on /services, a "Small business websites" link on the home page (the home grid stays on the four photo and video services), the footer and site search, and the site-wide OfferCatalog and `knowsAbout`.
+- `tests/update-9-14.test.ts`; `tests/nashville.test.ts` now expects five services.
+
+---
+
 # Morse Media — Update 9.13 (December 11, 2026)
 
 Version 9.13.0. A vertical hero film for phones, new video production pages aimed at the searches the site already appears for, and UI, speed and structured-data fixes.

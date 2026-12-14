@@ -65,4 +65,8 @@ export const blurPlaceholders: Record<string, string> = {
   '/images/real-estate/farmhouse-barn/07-exterior-barn-gable.webp': 'data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoMAAgAA4BaJQBdgBusZRahjUAA/tgtHRngBzaa69/PvboXjh4Wmw5w7k5zIZjClKE4b+qNPjGEI0gA',
   '/images/real-estate/farmhouse-barn/08-exterior-barn-roadside.webp': 'data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAACQAQCdASoMAAgAA4BaJQAASz77bbYA/rbBs/b2q0T6bmDyTAEdunbzjQTUtJNcT0+uoVrYCAFNBZgAAAA=',
   '/images/real-estate/farmhouse-barn/09-exterior-backyard.webp': 'data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoMAAgAA4BaJYgCdAEO9GaAtQAA/oQaiYhp9L3npxqUN6kreE2AIb7FviJRFaVejDVwyUcHfUAAAA==',
+  '/images/websites/concept-antique-market.webp': 'data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAQAgCdASoKAAwAA4BaJZQC7AELQtA8j7uAAP7yYkG3Xqz9+Yod5NysJGtf/BWS1YX6Oaws0F9/an1TYtS2AaONGf7YO2rcE7fKQwiw4AA=',
+  '/images/websites/concept-auto-repair-phone.webp': 'data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADQAQCdASoGAAwAA4BaJYwCdAEO4adAAAD3y//c1ukKG2v2LesTGdxMer0rdAWb3eIWrhFoQAA=',
+  '/images/websites/concept-auto-repair.webp': 'data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADQAQCdASoKAAwAA4BaJZQC7AEOuppwWAD+vJsLCxMlThinx3oXfTeGJ7WgKihUoMpWscb2cU45RIAA',
+  '/images/websites/concept-shoe-repair.webp': 'data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADwAQCdASoKAAwAA4BaJZACdAEQN246QcAA/vTz1ak/0gevprNwSoSBKuz+SgpsbBOOqMgW6pCoSxsAAAA=',
 };

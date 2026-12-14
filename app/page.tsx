@@ -42,7 +42,8 @@ const cardCopy: Record<string, { icon: typeof Camera; title: string; copy: strin
   'monthly-content': { icon: CalendarDays, title: 'Monthly Content', copy: 'A planned shoot every month, so your channels always have something real to post.' },
 };
 
-const services = servicePages.map((page) => ({ ...cardCopy[page.slug], href: servicePath(page.slug), from: lowestStartingAt(page.slug) }));
+// Update 9.14: the home grid stays on the four photo and video services; websites are linked below it.
+const services = servicePages.filter((page) => page.slug in cardCopy).map((page) => ({ ...cardCopy[page.slug], href: servicePath(page.slug), from: lowestStartingAt(page.slug) }));
 
 const clients = ["Love's Bedding & Furniture", "Love's Furniture Loft", 'Cash & Carry Furniture'];
 
@@ -127,6 +128,7 @@ export default function HomePage() {
           <div className="detail-actions">
             <Link className="text-link" href="/services#packages">Compare packages <ArrowRight /></Link>
             <Link className="text-link" href="/portfolio">See client work <ArrowRight /></Link>
+            <Link className="text-link" href="/services/websites">Small business websites <ArrowRight /></Link>
           </div>
         </div>
         <div className="studio-services">

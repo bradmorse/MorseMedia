@@ -5,7 +5,7 @@ import { join, relative, sep } from 'node:path';
 import sharp from 'sharp';
 
 const root = process.cwd();
-const folders = ['public/images/photos', 'public/images/real-estate', 'public/images/hero'];
+const folders = ['public/images/photos', 'public/images/real-estate', 'public/images/hero', 'public/images/websites'];
 
 async function* walk(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {

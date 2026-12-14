@@ -30,7 +30,7 @@ test('the business is based in Nashville, Tennessee', () => {
 test('graphic design is gone from services, packages and the contact form', () => {
   const slugs = servicePages.map((s) => s.slug as string);
   assert.ok(!slugs.includes('graphic-design'));
-  assert.deepEqual(slugs.sort(), ['monthly-content', 'photography', 'real-estate', 'video-production']);
+  assert.deepEqual(slugs.sort(), ['monthly-content', 'photography', 'real-estate', 'video-production', 'websites']);
   for (const pkg of servicePackages) assert.ok(!/design/i.test(`${pkg.name} ${pkg.kicker} ${pkg.service} ${pkg.inquiry}`), pkg.name);
   assert.ok(!projectTypes.some((type) => /design/i.test(type)));
 });

@@ -14,6 +14,7 @@ const allProjectTypes = [
   'Real estate photo & video',
   'Monthly photo & video content',
   'Photo + video project',
+  'Website',
   'Image licensing',
 ];
 
