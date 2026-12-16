@@ -91,7 +91,7 @@ export const guides: Guide[] = [
     eyebrow: 'Nashville',
     lead: 'The places I keep coming back to for portraits, brand shoots and just walking around with a camera, with the light that suits each one and the rules for professional sessions.',
     published: '2026-12-07',
-    updated: '2026-12-07',
+    updated: '2026-12-16',
     topic: 'Nashville',
     image: nashvilleSkyline,
     sections: [
@@ -147,7 +147,7 @@ export const guides: Guide[] = [
       {
         heading: 'Permits for paid shoots',
         paragraphs: [
-          'If someone is being paid for the photos, the location probably has rules. As of December 2026:',
+          'If someone is being paid for the photos, the location probably has rules. (Filming video instead? The [Nashville video locations guide](/guides/nashville-video-locations) covers film permits.) As of December 2026:',
         ],
         list: [
           'Metro Parks (Centennial Park, Shelby Bottoms, Cumberland Park and other city parks): photography needs a permit. The posted fees are $125 a day for Davidson County residents, $150 a day for non-residents, and $250 for a resident annual permit that covers all Metro parks.',
@@ -176,7 +176,7 @@ export const guides: Guide[] = [
       label: 'See photography services',
       secondary: { href: '/contact?service=Photography', label: 'Ask about a date' },
     },
-    related: ['headshot-session-guide', 'video-production-cost-nashville'],
+    related: ['nashville-video-locations', 'headshot-session-guide', 'video-production-cost-nashville'],
     sources: [
       { label: 'Metro Parks: photography and film permits', url: 'https://www.nashville.gov/departments/parks/permits-rentals-and-reservations/film-video-and-photography-permit' },
       { label: 'Metro Parks: permit application and fees', url: 'https://www.nashville.gov/departments/parks/permits-rentals-and-reservations/film-video-and-photography-permit/permit-application' },
@@ -876,7 +876,7 @@ export const guides: Guide[] = [
       label: 'See monthly content',
       secondary: { href: '/services/video-production', label: 'Video production' },
     },
-    related: ['video-production-cost-nashville', 'hiring-a-video-production-company-nashville'],
+    related: ['nashville-video-locations', 'video-production-cost-nashville', 'hiring-a-video-production-company-nashville'],
   },
 
   {
@@ -1135,12 +1135,118 @@ export const guides: Guide[] = [
     },
     related: ['headshot-session-guide', 'short-form-video-for-local-business', 'nashville-photo-spots'],
   },
+  {
+    slug: 'nashville-video-locations',
+    title: 'Where to Film Reels and Video in Nashville',
+    h1: 'Where to film reels and video in Nashville, and when you need a permit.',
+    description: 'The best Nashville spots for Instagram Reels, TikToks and brand video, from the Gulch to Germantown and the pedestrian bridge, plus when the city requires a film permit.',
+    eyebrow: 'Nashville',
+    lead: 'Where I take clients to film short-form video and brand clips around town: what each place looks like on camera, the best time to go, and which ones turn a quick shoot into a permit application.',
+    published: '2026-12-16',
+    updated: '2026-12-16',
+    topic: 'Nashville',
+    sections: [
+      {
+        heading: 'Start with your own space',
+        paragraphs: [
+          'For a business, the best place to film is usually your own: the shop floor, the kitchen, the studio, the job site. Customers want to see where they will be and who they will meet, and you control the light, the noise and the schedule. There is no permit to think about on private property you own or rent, only the landlord’s rules.',
+          'Use the city for variety: an intro clip on a skyline, a walk-and-talk on a busy street, a product shot against a mural. The places below are the ones that consistently read well on a phone screen.',
+        ],
+      },
+      {
+        heading: 'The Gulch',
+        paragraphs: [
+          'Glass towers, murals and clean sidewalks in a few walkable blocks. The What Lifts You wings mural is the famous one and usually has a line, but the side streets have quieter walls and storefronts that work just as well behind someone talking to the camera.',
+          'Go early, before shops open. The tall buildings put most sidewalks in open shade by mid-morning, which keeps faces even and stops people squinting into the lens. A phone or a small camera on a gimbal is fine for walking shots; stands, lights or a crew blocking the sidewalk are what bring a permit into play.',
+        ],
+      },
+      {
+        heading: 'Lower Broadway and Printers Alley',
+        paragraphs: [
+          'Neon, honky-tonk signs and crowds: the most recognizable Nashville look there is. Lower Broadway is best for wide establishing shots and b-roll, filmed from the sidewalk. Printers Alley, a narrow downtown alley lined with club signs, gives you the same neon in a tighter, moodier frame.',
+          'Both are loud. Live music spills out of nearly every door from late morning on, so plan to record any talking parts somewhere quieter and use these streets for visuals. They are also inside the downtown core, where the city looks closely at anything that blocks sidewalks or business entrances.',
+        ],
+      },
+      {
+        heading: 'John Seigenthaler Pedestrian Bridge',
+        paragraphs: [
+          'The classic skyline view across the Cumberland River, with the steel truss as a frame. It is great for a slow pan, a walking intro or a time-lapse at dusk, when the buildings light up and the sky still has color.',
+          'The bridge has its own rules for organized shoots: a usage agreement with hourly fees, no full closures, and vehicles only with written Public Works approval. Casual phone clips by passers-by are a different thing from a planned production with gear.',
+        ],
+      },
+      {
+        heading: 'Germantown',
+        paragraphs: [
+          'Red brick, Victorian houses and tree-lined streets a few minutes north of downtown, next to Bicentennial Capitol Mall State Park and the Nashville Farmers’ Market. It suits restaurants, makers and anyone whose brand feels warm and local rather than glossy.',
+          'Weekday mornings are quiet, and the low buildings let late-afternoon sun reach the street, which gives you warm side light for interviews and product clips.',
+        ],
+      },
+      {
+        heading: 'More places that film well',
+        list: [
+          'Marathon Village: old brick factory buildings with an industrial feel. It is private property, so ask the property owners before planning a shoot there.',
+          'Cumberland Park on the East Bank: skyline views from the riverbank, without the bridge. It is a Metro park, so a production there needs a Metro Parks permit.',
+          'Shelby Bottoms Greenway: open fields, boardwalks and tall grass in East Nashville, best at golden hour. Also a Metro park.',
+          '12 South and East Nashville side streets: colorful storefronts and murals for quick lifestyle clips, as long as the camera stays out of the way of foot traffic.',
+        ],
+      },
+      {
+        heading: 'When you need a film permit',
+        paragraphs: [
+          'Nashville’s film permits come from the Mayor’s Office of Film and Special Events. As of December 2026, its rules say a permit is required when a production:',
+        ],
+        list: [
+          'takes place on public property, such as streets, sidewalks, parks and city facilities;',
+          'closes a street or a traffic lane, or closes a sidewalk or slows people walking past;',
+          'needs on-street parking or paid NDOT parking spaces;',
+          'places lights, cameras or other equipment on public property.',
+        ],
+        image: nashvilleSkyline,
+      },
+      {
+        heading: 'What a permit involves',
+        list: [
+          'Lead time: send the application at least three business days before the first shoot day.',
+          'Fees: the standard film permit is $230. Metro Parks charges its own film fee on top, $150 a day for Davidson County residents and $180 for out-of-county productions.',
+          'Insurance: a certificate naming Metro, with at least $1,000,000 in general liability.',
+          'Closures: any sidewalk or street closure needs traffic control by certified police officers and notice to nearby businesses and residents.',
+          'Drones: no takeoffs or landings on Metro property except three Metro Parks flying fields, with a separate drone permit, and the airspace around BNA may need FAA authorization.',
+        ],
+      },
+      {
+        heading: 'Planning the shoot',
+        paragraphs: [
+          'Film vertical from the start if the video is for Reels, TikTok or Shorts; cropping a horizontal frame later loses half the picture. Plan the light the same way you would for photos: open shade or the hour before sunset for people, and the twenty minutes after sunset for the skyline.',
+          'Record voice-overs and talking parts away from traffic and live music, and keep a backup date. Summer afternoons bring heat and pop-up storms, and downtown weekends bring crowds that make every take harder.',
+        ],
+      },
+    ],
+    faqs: [
+      { question: 'Do I need a permit to film a TikTok or Reel in Nashville?', answer: 'Not for casual clips on your phone that don’t block anyone. As of December 2026, the city requires a film permit for productions on public property, and when a shoot blocks a sidewalk or street, needs street parking or places lights, cameras or other equipment on public property.' },
+      { question: 'How much is a Nashville film permit?', answer: 'The Mayor’s Office lists the standard film permit at $230. Filming in a Metro park adds a Metro Parks fee of $150 a day for Davidson County residents or $180 for out-of-county productions.' },
+      { question: 'Where can I film the Nashville skyline?', answer: 'The John Seigenthaler Pedestrian Bridge has the classic view, but organized shoots there need a separate usage agreement. Cumberland Park on the East Bank gives a similar view from the riverbank, with a Metro Parks permit for productions.' },
+      { question: 'Can I fly a drone over downtown Nashville?', answer: 'Not from Metro property. Drones can only take off and land at three Metro Parks flying fields, with a drone permit, and much of the city sits in controlled airspace around BNA.' },
+    ],
+    cta: {
+      heading: 'Want help planning a video shoot?',
+      text: 'Short-form video for local businesses: planned as a set, filmed vertical and delivered ready to post, including the permit when a location needs one.',
+      href: '/services/video-production/social-media-video',
+      label: 'See social media video',
+      secondary: { href: '/contact?service=Video%20production', label: 'Ask about a date' },
+    },
+    related: ['short-form-video-for-local-business', 'nashville-photo-spots', 'event-videography-nashville'],
+    sources: [
+      { label: 'Mayor’s Office of Film and Special Events: permits', url: 'https://www.nashville.gov/departments/mayor/office-entertainment/permits' },
+      { label: 'Metro Parks: film, video and photography permits', url: 'https://www.nashville.gov/departments/parks/permits-rentals-and-reservations/film-video-and-photography-permit' },
+    ],
+  },
+
 ];
 
 export const guidesIndex = {
   path: '/guides',
   title: 'Photo & Video Guides for Nashville Businesses',
-  description: 'Practical guides from Morse Media: real estate photography costs, listing video, twilight photos, video production pricing, event coverage, brand photography, headshots and the best photo spots in Nashville.',
+  description: 'Practical guides from Morse Media: real estate photography costs, listing video, twilight photos, video pricing, events, brand photos, headshots and the best photo and video spots in Nashville.',
 };
 
 export const guidePath = (slug: string) => `/guides/${slug}`;

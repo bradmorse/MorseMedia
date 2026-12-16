@@ -1,3 +1,14 @@
+# Morse Media — Update 9.16 (December 16, 2026)
+
+Version 9.16.0. A new Nashville guide aimed at the searches that already bring the site impressions, and a sharper title for the Franklin & Brentwood page.
+
+- **New guide, /guides/nashville-video-locations** ("Where to Film Reels and Video in Nashville"): the Gulch, Lower Broadway and Printers Alley, the pedestrian bridge, Germantown and more, with when the city requires a film permit and what one involves ($230 permit, Metro Parks film fees, insurance, drones), checked against nashville.gov in December 2026. Links to the social media video page.
+- Linked from the Nashville photo spots guide (related list and the permit section), the short-form video guide and the social media video page.
+- **Franklin & Brentwood area page:** title "Franklin & Brentwood Commercial Photographer" and a description that leads with commercial photography (Search Console shows "commercial photography franklin tn" landing there at position ~57).
+- Guides index description mentions video spots. Tests: `tests/update-9-16.test.ts`; the 9.9 guide price test now allows the city's permit fees and insurance minimum.
+
+---
+
 # Morse Media — Update 9.15 (December 14, 2026)
 
 Version 9.15.0. Pages aimed at the photo and event searches the site already shows up for, and stronger internal links to them.
