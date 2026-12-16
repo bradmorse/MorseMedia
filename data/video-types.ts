@@ -148,7 +148,7 @@ export const videoTypes: VideoType[] = [
       { question: 'Can you film at our business during opening hours?', answer: 'Yes. Shoots use a small, quiet setup, and busier moments are often the best footage. Anything that needs an empty room is filmed before opening or after close.' },
       { question: 'What makes a short-form video work?', answer: 'A clear hook in the first two seconds, one idea per clip, captions for people watching without sound and real footage of your business rather than stock. Consistency matters more than any single clip, which is why shoots are planned as a set.' },
     ],
-    guides: ['short-form-video-for-local-business', 'video-production-cost-nashville'],
+    guides: ['short-form-video-for-local-business', 'nashville-video-locations', 'video-production-cost-nashville'],
     inquiry: 'Monthly photo & video content',
   },
   // Update 9.15: "event video production services in nashville" had 23 impressions at position ~69 on the general page.

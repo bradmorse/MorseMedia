@@ -23,6 +23,8 @@ const update914 = new Date('2026-12-14T12:00:00Z');
 const changedInUpdate914 = new Set(['', '/', '/services', '/services/websites']);
 // Update 9.15: kinds of photography and event video, plus the pages that now link to them.
 const update915 = new Date('2026-12-14T21:00:00Z');
+// Update 9.16: Franklin & Brentwood area page retitled for commercial photography.
+const update916 = new Date('2026-12-16T12:00:00Z');
 const changedInUpdate915 = new Set(['/services', '/services/photography', '/services/video-production']);
 const changedInUpdate913 = new Set(['', '/services', '/services/photography', '/services/video-production']);
 
@@ -80,7 +82,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...videoTypes.map((type) => ({ url: siteUrl + videoTypePath(type.slug), lastModified: type.slug === 'event-video' ? update915 : update913, changeFrequency: 'monthly' as const, priority: 0.8 })),
     ...photoTypes.map((type) => ({ url: siteUrl + photoTypePath(type.slug), lastModified: update915, changeFrequency: 'monthly' as const, priority: 0.8 })),
-    ...areas.map((area) => ({ url: `${siteUrl}/areas/${area.slug}`, lastModified, changeFrequency: 'monthly' as const, priority: 0.7 })),
+    ...areas.map((area) => ({ url: `${siteUrl}/areas/${area.slug}`, lastModified: area.slug === 'franklin-brentwood' ? update916 : lastModified, changeFrequency: 'monthly' as const, priority: 0.7 })),
     ...realEstateTowns.map((town) => ({ url: `${siteUrl}/real-estate/${town.slug}`, lastModified: new Date('2026-12-08T12:00:00Z'), changeFrequency: 'monthly' as const, priority: 0.8 })),
     { url: `${siteUrl}/guides`, lastModified, changeFrequency: 'monthly' as const, priority: 0.6 },
     ...guides.map((guide) => ({ url: `${siteUrl}/guides/${guide.slug}`, lastModified: new Date(`${guide.updated}T12:00:00Z`), changeFrequency: 'yearly' as const, priority: 0.6, ...(guide.image ? { images: [siteUrl + guide.image.src] } : {}) })),

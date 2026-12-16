@@ -55,7 +55,7 @@ test('update 9.9: prices quoted in guides match the published packages', () => {
   for (const g of guides) {
     const text = JSON.stringify(g);
     for (const [price] of text.matchAll(/\$\d+(?:,\d{3})*/g)) {
-      if (/^\$(125|150|250)$/.test(price)) continue; // Metro Parks permit fees
+      if (/^\$(125|150|180|230|250|1,000,000)$/.test(price)) continue; // Metro permit fees and insurance minimum (9.16 video locations guide)
       assert.ok(proof.includes(`From ${price}`), `${g.slug} quotes ${price}, which is not a package price`);
     }
   }
