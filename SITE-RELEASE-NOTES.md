@@ -1,3 +1,16 @@
+# Morse Media — Update 9.17 (December 17, 2026)
+
+Version 9.17.0. Brad's short film "Love Takes Miles" goes on the site.
+
+- **Source:** `Lovetakesmilesfinal.mp4` from Brad's Desktop (4K, 59.94 fps, 1:21, stereo; a 4:3 picture inside a 16:9 frame).
+- **Web cut:** `public/video/love-takes-miles-v1.mp4`: side bars cropped off (2880 × 2160 at x = 480), 1280 × 960, 29.97 fps, light denoise, 2-pass x264 at 2 Mbit/s, AAC 128k, faststart, 21.5 MB. Poster `public/images/films/love-takes-miles-poster-v1.webp` (the in-car frame at 0:52, 1440 × 1080), with a blur placeholder (the placeholder script now also reads `public/images/films`).
+- **Portfolio:** a "Featured film" section right after the intro (`#film`): the player beside a short note and a link to video production. VideoObject schema on the page and a video sitemap entry.
+- **Video production page:** the film leads "Watch the work" as a full-width featured item; the barn tour and the nature film follow. Schema and sitemap entries come from `videoObjectSchema` / `videoSitemapEntry` in `data/video-work.ts`.
+- **Players keep each video's shape:** `ListingVideo` sizes its frame from the video's width and height (16:9 tours, the 4:3 film), so nothing is cropped or boxed.
+- Sitemap `lastModified` Dec 17 for /portfolio and /services/video-production. `tests/update-9-17.test.ts`.
+
+---
+
 # Morse Media — Update 9.16 (December 16, 2026)
 
 Version 9.16.0. A new Nashville guide aimed at the searches that already bring the site impressions, and a sharper title for the Franklin & Brentwood page.

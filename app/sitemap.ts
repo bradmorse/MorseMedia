@@ -12,7 +12,7 @@ import { guides } from '@/data/guides';
 import { realEstateTowns } from '@/data/real-estate-towns';
 import { videoTypes, videoTypePath } from '@/data/video-types';
 import { photoTypes, photoTypePath } from '@/data/photo-types';
-import { videoWork } from '@/data/video-work';
+import { loveTakesMiles, videoSitemapEntry, videoWork } from '@/data/video-work';
 
 const siteUrl = 'https://www.morsemedia.co';
 const lastModified = new Date('2026-10-29');
@@ -25,6 +25,9 @@ const changedInUpdate914 = new Set(['', '/', '/services', '/services/websites'])
 const update915 = new Date('2026-12-14T21:00:00Z');
 // Update 9.16: Franklin & Brentwood area page retitled for commercial photography.
 const update916 = new Date('2026-12-16T12:00:00Z');
+// Update 9.17: the short film "Love Takes Miles" on the portfolio and the video page.
+const update917 = new Date('2026-12-17T12:00:00Z');
+const changedInUpdate917 = new Set(['/portfolio', '/services/video-production']);
 const changedInUpdate915 = new Set(['/services', '/services/photography', '/services/video-production']);
 const changedInUpdate913 = new Set(['', '/services', '/services/photography', '/services/video-production']);
 
@@ -63,22 +66,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const entries: MetadataRoute.Sitemap = [
-    ...staticPages.map((page) => ({ url: `${siteUrl}${page.path || '/'}`, lastModified: changedInUpdate915.has(page.path) ? update915 : changedInUpdate914.has(page.path) ? update914 : changedInUpdate913.has(page.path) ? update913 : lastModified, changeFrequency: page.changeFrequency, priority: page.priority, ...(page.path === '/portfolio/real-estate' ? { images: listings.flatMap((listing) => listing.photos.map((photo) => siteUrl + photo.src)), videos: listingVideos } : {}), ...(page.path === '' || page.path === '/' || page.path === '/portfolio' ? { images: nashvillePhotos.map((photo) => siteUrl + photo.image) } : {}) })),
+    ...staticPages.map((page) => ({ url: `${siteUrl}${page.path || '/'}`, lastModified: changedInUpdate917.has(page.path) ? update917 : changedInUpdate915.has(page.path) ? update915 : changedInUpdate914.has(page.path) ? update914 : changedInUpdate913.has(page.path) ? update913 : lastModified, changeFrequency: page.changeFrequency, priority: page.priority, ...(page.path === '/portfolio/real-estate' ? { images: listings.flatMap((listing) => listing.photos.map((photo) => siteUrl + photo.src)), videos: listingVideos } : {}), ...(page.path === '' || page.path === '/' || page.path === '/portfolio' ? { images: nashvillePhotos.map((photo) => siteUrl + photo.image) } : {}), ...(page.path === '/portfolio' ? { videos: [videoSitemapEntry(loveTakesMiles)] } : {}) })),
     ...servicePages.filter((s) => s.slug !== 'real-estate').map((s) => ({
       url: `${siteUrl}/services/${s.slug}`,
-      lastModified: changedInUpdate915.has(`/services/${s.slug}`) ? update915 : changedInUpdate914.has(`/services/${s.slug}`) ? update914 : changedInUpdate913.has(`/services/${s.slug}`) ? update913 : lastModified,
+      lastModified: changedInUpdate917.has(`/services/${s.slug}`) ? update917 : changedInUpdate915.has(`/services/${s.slug}`) ? update915 : changedInUpdate914.has(`/services/${s.slug}`) ? update914 : changedInUpdate913.has(`/services/${s.slug}`) ? update913 : lastModified,
       changeFrequency: 'monthly' as const,
       priority: 0.85,
       // The video page shows real video work (Update 9.13), listed here for video search.
       ...(s.slug === 'websites' ? { images: [...websiteConcepts.map((concept) => siteUrl + concept.src), siteUrl + websiteConceptPhone.src] } : {}),
-      ...(s.slug === 'video-production' ? { videos: videoWork.map((work) => ({
-        title: work.title,
-        thumbnail_loc: siteUrl + work.video.poster,
-        description: work.video.description,
-        content_loc: siteUrl + work.video.src,
-        duration: Math.round(work.video.duration),
-        publication_date: work.video.uploadDate,
-      })) } : {}),
+      ...(s.slug === 'video-production' ? { videos: videoWork.map(videoSitemapEntry) } : {}),
     })),
     ...videoTypes.map((type) => ({ url: siteUrl + videoTypePath(type.slug), lastModified: type.slug === 'event-video' ? update915 : update913, changeFrequency: 'monthly' as const, priority: 0.8 })),
     ...photoTypes.map((type) => ({ url: siteUrl + photoTypePath(type.slug), lastModified: update915, changeFrequency: 'monthly' as const, priority: 0.8 })),

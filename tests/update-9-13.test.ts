@@ -83,7 +83,9 @@ test('the video page shows real video work, described for video search', () => {
     assert.ok(work.video.description.length > 40);
   }
   const service = read('app', 'services', '[slug]', 'page.tsx');
-  assert.match(service, /'@type': 'VideoObject'/);
+  // Update 9.17: the VideoObject schema is built by videoObjectSchema() in data/video-work.ts.
+  assert.match(service, /videoWork\.map\(videoObjectSchema\)/);
+  assert.match(read('data', 'video-work.ts'), /'@type': 'VideoObject'/);
   assert.match(service, /<ListingVideo /);
   const entry = sitemap().find((e) => e.url.endsWith('/services/video-production'));
   assert.equal(entry?.videos?.length, videoWork.length);

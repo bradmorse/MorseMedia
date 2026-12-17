@@ -13,10 +13,9 @@ import { pageMetadata, siteUrl, jsonLd, breadcrumbs, startingPrice } from '@/lib
 import { NBSP, dotList, keepTogether } from '@/lib/text';
 import { getGuide, guidePath } from '@/data/guides';
 import ListingVideo from '@/components/ListingVideo';
-import { videoWork } from '@/data/video-work';
+import { videoObjectSchema, videoWork } from '@/data/video-work';
 import { videoTypePath, videoTypes } from '@/data/video-types';
 import { photoTypePath, photoTypes } from '@/data/photo-types';
-import { isoDuration } from '@/data/real-estate-portfolio';
 import { blurProps } from '@/lib/blur';
 
 export function generateStaticParams() {
@@ -67,19 +66,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     }] : []),
     breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Services', path: '/services' }, { name: s.name, path: `/services/${slug}` }]),
     // Update 9.13: the video page shows real video work; describe each film for video search.
-    ...(slug === 'video-production' ? videoWork.map((work) => ({
-      '@context': 'https://schema.org',
-      '@type': 'VideoObject',
-      name: work.title,
-      description: work.video.description,
-      thumbnailUrl: siteUrl + work.video.poster,
-      contentUrl: siteUrl + work.video.src,
-      uploadDate: work.video.uploadDate,
-      duration: isoDuration(work.video.duration),
-      width: work.video.width,
-      height: work.video.height,
-      creator: { '@id': `${siteUrl}/#business` },
-    })) : []),
+    ...(slug === 'video-production' ? videoWork.map(videoObjectSchema) : []),
   ];
   const contactHref = `/contact?service=${encodeURIComponent(s.type)}`;
   const guides = (s.guides ?? []).flatMap((g) => { const guide = getGuide(g); return guide ? [guide] : []; });
@@ -188,12 +175,14 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <h2 id="video-work-heading">Watch the work.</h2>
           <div className="video-work__grid">
             {videoWork.map((work) => (
-              <div className="video-work__item" key={work.title}>
-                <ListingVideo video={work.video} listingTitle={work.title} sizes="(max-width: 900px) 100vw, 640px" placeholder={blurProps(work.video.poster).blurDataURL} />
-                <p className="eyebrow">{work.eyebrow}</p>
-                <h3>{work.title}</h3>
-                <p>{work.summary}</p>
-                {work.link && <Link className="text-link" href={work.link.href}>{work.link.label} ↗</Link>}
+              <div className={work.featured ? 'video-work__item video-work__item--featured' : 'video-work__item'} key={work.title}>
+                <ListingVideo video={work.video} listingTitle={work.title} sizes={work.featured ? '(max-width: 900px) 100vw, 720px' : '(max-width: 900px) 100vw, 640px'} placeholder={blurProps(work.video.poster).blurDataURL} />
+                <div className="video-work__copy">
+                  <p className="eyebrow">{work.eyebrow}</p>
+                  <h3>{work.title}</h3>
+                  <p>{work.summary}</p>
+                  {work.link && <Link className="text-link" href={work.link.href}>{work.link.label} ↗</Link>}
+                </div>
               </div>
             ))}
           </div>
