@@ -11,7 +11,10 @@ import { caseStudies } from '@/data/case-studies';
 import { listings } from '@/data/real-estate-portfolio';
 import { recentWork } from '@/data/recent-work';
 import { placeholdersFor } from '@/lib/blur';
-import { pageMetadata } from '@/lib/seo';
+import { jsonLd, pageMetadata } from '@/lib/seo';
+import ListingVideo from '@/components/ListingVideo';
+import { loveTakesMiles, videoObjectSchema } from '@/data/video-work';
+import { formatDuration } from '@/data/real-estate-portfolio';
 import { PRINT_SHOP_ENABLED } from '@/data/features';
 import styles from './portfolio.module.css';
 
@@ -164,6 +167,19 @@ export default function PortfolioPage() {
               ))}
             </div>
           )}
+        </div>
+      </section>
+
+      {/* Update 9.17: Brad's short film, the first thing after the intro. */}
+      <section className="content-section portfolio-film" id="film" aria-labelledby="portfolio-film-heading">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(videoObjectSchema(loveTakesMiles)) }} />
+        <ListingVideo video={loveTakesMiles.video} listingTitle={loveTakesMiles.title} sizes="(max-width: 900px) 100vw, 760px" placeholder={blurProps(loveTakesMiles.video.poster).blurDataURL} />
+        <div className="portfolio-film__copy">
+          <p className="eyebrow">Featured film · {formatDuration(loveTakesMiles.video.duration)}</p>
+          <h2 id="portfolio-film-heading">{loveTakesMiles.title}</h2>
+          <p>{loveTakesMiles.summary}</p>
+          <p className="portfolio-film__note">Personal work by Bradley Morse. Brand films get the same eye for pacing, light and sound.</p>
+          <Link className="text-link" href="/services/video-production">Video production in Nashville ↗</Link>
         </div>
       </section>
 

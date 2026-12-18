@@ -827,6 +827,9 @@ h1, h2 { letter-spacing: -.035em; }
 .video-work__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: clamp(22px, 3vw, 36px); }
 .video-work__item h3 { margin: 4px 0 8px; font-size: 21px; font-weight: 400; }
 .video-work__item p:not(.eyebrow) { margin: 0 0 10px; color: var(--muted-light); font-size: 15px; line-height: 1.65; }
+.video-work__item--featured { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(22px, 3.5vw, 48px); align-items: center; }
+.video-work__item--featured .listing-video { margin: 0; }
+.video-work__item--featured h3 { font-size: clamp(24px, 2.4vw, 32px); font-weight: 300; letter-spacing: -.01em; }
 .video-work__more { margin: 24px 0 0; color: var(--muted-light); font-size: 15px; }
 .video-work__more a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--accent); }
 
@@ -910,3 +913,19 @@ h1, h2 { letter-spacing: -.035em; }
 
 /* Guides followed directly by the FAQ (service pages with no case studies yet) need breathing room. */
 .service-guides + .service-faq { margin-top: clamp(40px, 5vw, 64px); }
+
+/* ── Update 9.17 — "Love Takes Miles" short film — December 17, 2026 ── */
+
+/* Portfolio: the 4:3 film beside its note, right after the intro. Stacks on tablets and phones. */
+.portfolio-film { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+.portfolio-film .listing-video { margin: 0; }
+.portfolio-film__copy { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.portfolio-film__copy .eyebrow { margin: 0; }
+.portfolio-film__copy h2 { margin: 0; font-size: clamp(32px, 3.6vw, 52px); font-weight: 300; line-height: 1.05; letter-spacing: -.02em; }
+.portfolio-film__copy p:not(.eyebrow) { margin: 0; max-width: 52ch; color: var(--muted-light); line-height: 1.7; }
+.portfolio-film__copy .portfolio-film__note { font-size: 14px; }
+.portfolio-film__copy .text-link { margin-top: 6px; }
+
+@media (max-width: 900px) {
+  .portfolio-film, .video-work__item--featured { grid-template-columns: 1fr; }
+}

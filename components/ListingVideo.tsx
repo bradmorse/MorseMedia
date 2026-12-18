@@ -9,6 +9,7 @@ import { trackEvent } from '@/lib/analytics';
 /**
  * A listing's video tour. Until it is clicked only the poster frame loads (a responsive next/image), so the
  * page stays fast; the click swaps in the real player, which starts playing with sound and native controls.
+ * The frame takes the video's own shape (16:9 tours, the 4:3 short film), so nothing is cropped or boxed.
  */
 export default function ListingVideo({ video, listingTitle, placeholder, sizes = '(max-width: 1440px) 100vw, 1360px' }: { video: Video; listingTitle: string; placeholder?: string; sizes?: string }) {
   const [started, setStarted] = useState(false);
@@ -24,7 +25,7 @@ export default function ListingVideo({ video, listingTitle, placeholder, sizes =
 
   return (
     <figure className="listing-video">
-      <div className="listing-video__frame">
+      <div className="listing-video__frame" style={{ aspectRatio: `${video.width} / ${video.height}` }}>
         {started ? (
           <video
             ref={videoRef}
