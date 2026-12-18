@@ -608,7 +608,7 @@ p { text-wrap: pretty; }
   .prep-group input { appearance: none; -webkit-appearance: none; width: 12pt; height: 12pt; border: 1px solid #000; border-radius: 2px; background: #fff; }
   .prep-group input:checked { background: #000; }
   .prep-cta { margin-top: 18pt; padding: 10pt 0 0; border-top: 1px solid #999; border-bottom: 0; }
-  .prep-cta::after { content: "morsemedia.co/real-estate · hello@morsemedia.co"; display: block; margin-top: 6pt; font-size: 10pt; color: #000; }
+  .prep-cta::after { content: "morsemedia.co/real-estate · brad@morsemedia.co"; display: block; margin-top: 6pt; font-size: 10pt; color: #000; }
 }
 /* The video label reads title-then-length to screen readers; the length shows above the title. */
 .listing-video__label small { order: -1; }

@@ -37,7 +37,7 @@ Without this, the contact form opens the visitor's email app and they must press
    - `RESEND_API_KEY` — from Resend
    - `CONTACT_EMAIL_FROM` — e.g. `Morse Media <website@morsemedia.co>`
    - `CONTACT_EMAIL_TO` — the inbox you actually read
-3. Confirm `hello@morsemedia.co` receives mail (it is shown across the site).
+3. Confirm `brad@morsemedia.co` receives mail (it is shown across the site). hello@ has no mailbox in Titan, so it must not be shown (Update 9.18).
 
 ## 4. Publish
 

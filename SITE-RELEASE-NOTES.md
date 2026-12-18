@@ -1,3 +1,13 @@
+# Morse Media — Update 9.18 (December 18, 2026)
+
+Version 9.18.0. The site's email address is now brad@morsemedia.co.
+
+- **Why:** hello@morsemedia.co has no mailbox in Titan (only brad@ exists), so mail sent straight to it bounced. A landscaping company hit the bounce on Dec 18 and got through on the contact form instead.
+- **Changed:** `data/business.ts` (`email`, which feeds the header menu, footer, contact page, home CTA and the business schema), the contact and newsletter API fallbacks, the real estate pages' mailto links, the error page, the privacy page, the form's fallback link and the real estate checklist's print footer.
+- **Not changed:** the contact form still sends from `CONTACT_EMAIL_FROM` through Resend, which needs no mailbox, with the visitor as reply-to. `tests/update-9-18.test.ts` keeps hello@ off the site.
+
+---
+
 # Morse Media — Update 9.17 (December 17, 2026)
 
 Version 9.17.0. Brad's short film "Love Takes Miles" goes on the site.

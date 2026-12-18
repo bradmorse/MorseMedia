@@ -4,7 +4,7 @@ import { looksLikeSpam, rateLimited, submittedTooFast } from '@/lib/spam';
 
 export const runtime = 'nodejs';
 
-const CONTACT_ADDRESS = 'hello@morsemedia.co';
+const CONTACT_ADDRESS = 'brad@morsemedia.co';
 
 function clean(value: unknown, maxLength: number) {
   return typeof value === 'string' ? value.trim().slice(0, maxLength) : '';

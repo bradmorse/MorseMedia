@@ -178,7 +178,7 @@ export function ContactForm({ defaultType = defaultProjectType, photoTitle = '' 
       {isProject && <div className="field-row"><label>Budget range<select name="budget"><option value="">Prefer to discuss</option><option>Under $500</option><option>$500–$1,500</option><option>$1,500–$3,000</option><option>$3,000–$5,000</option><option>$5,000+</option></select></label><label>{detailsLabel(projectType)}<input name="details" maxLength={500} /></label></div>}
       <label>Message<textarea name="message" rows={7} minLength={10} maxLength={5000} required /></label>
       <label className="honeypot" aria-hidden="true">Company<input name="company" tabIndex={-1} autoComplete="off" /></label>
-      {mailLink && <p><a className="text-link" href={mailLink}>Open prepared email ↗</a> · <a href="mailto:hello@morsemedia.co">Or email hello@morsemedia.co</a></p>}
+      {mailLink && <p><a className="text-link" href={mailLink}>Open prepared email ↗</a> · <a href="mailto:brad@morsemedia.co">Or email brad@morsemedia.co</a></p>}
       <div className="form-actions">
         <button className="button button--solid" type="submit" disabled={state.status === 'sending'}>
           {state.status === 'sending' ? <><LoaderCircle className="spin" /> Sending</> : <><Mail /> Send inquiry</>}
