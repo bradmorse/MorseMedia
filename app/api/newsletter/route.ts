@@ -40,9 +40,9 @@ export async function POST(request: Request) {
 
     const subject = encodeURIComponent('Morse Media newsletter subscription');
     const mailBody = encodeURIComponent(`Please add ${email} to the Morse Media email list.`);
-    return NextResponse.json({ ok: true, mode: 'mailto', mailto: `mailto:hello@morsemedia.co?subject=${subject}&body=${mailBody}` });
+    return NextResponse.json({ ok: true, mode: 'mailto', mailto: `mailto:brad@morsemedia.co?subject=${subject}&body=${mailBody}` });
   } catch (error) {
     console.error('[Morse Media] Newsletter delivery failed:', error instanceof Error ? error.message : 'unknown error');
-    return NextResponse.json({ error: 'Subscription could not be completed. Please email hello@morsemedia.co.' }, { status: 500 });
+    return NextResponse.json({ error: 'Subscription could not be completed. Please email brad@morsemedia.co.' }, { status: 500 });
   }
 }

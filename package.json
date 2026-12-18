@@ -1,6 +1,6 @@
 {
   "name": "morse-media-nextjs",
-  "version": "9.17.0",
+  "version": "9.18.0",
   "private": true,
   "scripts": {
     "dev": "next dev",

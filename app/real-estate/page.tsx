@@ -194,7 +194,7 @@ export default function RealEstatePage() {
           <p className="eyebrow">Book a shoot</p>
           <h2>Tell me about the listing.</h2>
           <p>Include the address or town, square footage and the date you want the listing live. You will get availability and a confirmed quote within two business days — usually sooner.</p>
-          <a className="contact-email" href="mailto:hello@morsemedia.co?subject=Real%20estate%20photo%20%26%20video">hello@morsemedia.co</a>
+          <a className="contact-email" href="mailto:brad@morsemedia.co?subject=Real%20estate%20photo%20%26%20video">brad@morsemedia.co</a>
         </div>
         <ContactForm defaultType="Real estate photo & video" />
       </section>
